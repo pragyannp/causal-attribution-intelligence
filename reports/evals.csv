@@ -1,0 +1,15 @@
+topic,what,value,sign,limit,passed
+Known truth,Worst of the 95% intervals: how often it holds the truth,0.9475,>=,0.93,True
+Known truth,"A shuffled, useless control is called useful this often (should be 5%)",0.05,<=,0.07,True
+Known truth,A control whose pushes cancel is still noticed this often,1.0,>=,0.95,True
+The experiment,"Miss of the ledger against the real experiment, in standard errors of the experiment",0.3327,<=,1.0,True
+The experiment,"Largest row when nothing has to be explained, in standard errors",1.6208,<=,2.58,True
+The survey,"Share of women hurt, against the official 29.3% (points)",0.1699,<=,0.5,True
+The placebos,"Effect on her height, in standard errors",0.1414,<=,1.96,True
+The placebos,"Effect on thyroid disorder as she tells it, in standard errors",0.5315,<=,1.96,True
+The controls,Smallest share of the violence that the controls don't already know,0.8299,>=,0.5,True
+The controls,Largest gap between promised and seen shares of violence,0.0515,<=,0.06,True
+Infections,"Lower end of the 95% interval, in points",4.8404,>=,1.0,True
+Infections,"Lower end between women with the same interviewer, in points",2.9588,>=,1.0,True
+Infections,"First against second wave of states, in standard errors",0.2585,<=,1.96,True
+Infections,"Boosted trees against ridge regression, in points",0.2186,<=,1.0,True

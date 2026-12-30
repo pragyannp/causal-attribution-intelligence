@@ -1,0 +1,12 @@
+outcome,label,answers,dated,dated_hurt,moment
+sti,"Infection, sore or discharge in the last 12 months",63599,60705,15616,a year before the interview
+loss,Miscarriage or stillbirth in the last 5 years,63851,52991,12891,five years before the interview
+anaemia,Moderate or severe anaemia,61204,58428,15075,a year before the interview
+unmet,Unmet need for contraception,63842,60938,15660,a year before the interview
+unplanned,Last pregnancy not wanted at that time,21379,19896,3766,the last conception
+care,Fewer than 4 check-ups in the last pregnancy,21115,19663,3744,the last conception
+home,Last birth outside a health facility,21379,19896,3766,the last conception
+small,Last child small at birth,21098,19637,3709,the last conception
+height,Her height in cm,62120,59312,15306,a year before the interview
+thyroid,"Thyroid disorder, as she says",63385,60505,15572,a year before the interview
+asthma,"Asthma or another chronic lung disease, as she says",63604,60712,15621,a year before the interview

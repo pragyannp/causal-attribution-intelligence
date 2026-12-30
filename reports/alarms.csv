@@ -1,0 +1,10 @@
+what,value,limit,meaning,alarm,case
+The controls know the treatment too well,0.170106,0.5,"a control is part of the treatment, or follows from it",False,As it is
+One column gives the treatment away (father_beat_mother),0.07762,0.4,a question that only the treated were asked,False,As it is
+The placebo outcome moves (in standard errors),0.141452,2.58,something that differs between the two groups is missing among the controls,False,As it is
+The controls know the treatment too well,0.778255,0.5,"a control is part of the treatment, or follows from it",True,With the controls of my first version
+One column gives the treatment away (asked_about_help),0.808279,0.4,a question that only the treated were asked,True,With the controls of my first version
+The placebo outcome moves (in standard errors),0.141452,2.58,something that differs between the two groups is missing among the controls,False,With the controls of my first version
+The controls know the treatment too well,0.170106,0.5,"a control is part of the treatment, or follows from it",False,With almost no controls
+One column gives the treatment away (father_beat_mother),0.07762,0.4,a question that only the treated were asked,False,With almost no controls
+The placebo outcome moves (in standard errors),6.561486,2.58,something that differs between the two groups is missing among the controls,True,With almost no controls

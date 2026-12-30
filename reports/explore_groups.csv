@@ -1,0 +1,23 @@
+what,group,women,share_hurt,share_symptoms,height
+Her schooling,none,18884,0.38,0.113903,150.849272
+Her schooling,1 to 5 years,9201,0.328865,0.119398,151.070298
+Her schooling,6 to 9,15810,0.278284,0.11693,151.899034
+Her schooling,10 or 11,7692,0.249962,0.116402,152.831619
+Her schooling,12 and more,12264,0.177295,0.095886,153.34544
+The household's wealth,poorest fifth,12771,0.382914,0.126714,150.014726
+The household's wealth,second,12770,0.360771,0.119798,151.010136
+The household's wealth,middle,12770,0.305649,0.116642,151.710736
+The household's wealth,fourth,12770,0.258994,0.103717,152.437717
+The household's wealth,richest fifth,12770,0.177484,0.098833,153.792663
+Her childhood home,doesn't know,1905,0.377388,0.11683,151.127362
+Her childhood home,father beat her mother,11517,0.541909,0.150119,151.514538
+Her childhood home,father didn't beat her mother,50429,0.226486,0.102836,151.996725
+His drinking,doesn't drink,46019,0.224505,0.106476,152.048667
+His drinking,"drinks, never drunk",1403,0.325834,0.138003,152.058052
+His drinking,often drunk,3312,0.706271,0.152924,151.106754
+His drinking,sometimes drunk,13117,0.462329,0.123897,151.340178
+Age at marriage,under 15,6634,0.361871,0.108244,150.929055
+Age at marriage,15 to 17,18095,0.338316,0.120515,151.407224
+Age at marriage,18 to 20,20325,0.274377,0.108098,152.150956
+Age at marriage,21 to 24,12979,0.22357,0.108892,152.60797
+Age at marriage,25 and more,5813,0.200762,0.110852,152.665492

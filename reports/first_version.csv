@@ -1,0 +1,16 @@
+outcome,controls,effect,se,left_of_violence
+sti,The eight circumstances,0.060319,0.006079,0.829894
+sti,and how controlling he is,0.038928,0.006114,0.782778
+sti,and emotional violence,0.023446,0.006343,0.708094
+sti,and whether she is afraid of him,0.022668,0.006368,0.698419
+sti,and whether she was asked about help,-0.019198,0.011785,0.221745
+care,The eight circumstances,0.024154,0.016668,0.837586
+care,and how controlling he is,0.019921,0.017039,0.802154
+care,and emotional violence,0.024987,0.018162,0.756488
+care,and whether she is afraid of him,0.024621,0.018248,0.748934
+care,and whether she was asked about help,0.001244,0.024872,0.388558
+height,The eight circumstances,-0.015868,0.112182,0.831324
+height,and how controlling he is,-0.024866,0.112918,0.784668
+height,and emotional violence,-0.024505,0.120891,0.709158
+height,and whether she is afraid of him,-0.018621,0.120894,0.699677
+height,and whether she was asked about help,-0.033665,0.211994,0.218886

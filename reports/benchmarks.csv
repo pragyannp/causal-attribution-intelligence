@@ -1,0 +1,7 @@
+example,people,raw,raw_se,effect,se,truth,truth_se
+The experiment itself,445,1789.15,667.44,1760.47,676.36,1794.34,671.0
+Trainees against the population survey,16177,-8488.32,582.05,1571.1,629.42,1794.34,671.0
+"The same, only people with a chance above 1%",1479,361.49,613.04,1370.03,651.6,1794.34,671.0
+"The same, only people with a chance above 2%",864,841.39,648.28,1459.67,688.55,1794.34,671.0
+"The same, only people with a chance above 5%",566,1215.37,700.25,1797.18,740.26,1794.34,671.0
+401(k) plan and savings,9915,19576.93,1413.6,8846.12,1317.26,,

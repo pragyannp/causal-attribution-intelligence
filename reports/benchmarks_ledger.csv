@@ -1,0 +1,31 @@
+example,player,phi,se,agreement,kappa,z
+The experiment itself,Age,-25.4593,43.3837,0.9443,1.0768,-0.5868
+The experiment itself,Schooling,-243.7114,166.354,1.0,1.0104,-1.465
+The experiment itself,Origin,43.1134,90.9062,1.0,1.0237,0.4743
+The experiment itself,Marriage,-15.4736,30.1788,1.0,1.0989,-0.5127
+The experiment itself,Earlier earnings,212.852,131.3269,1.0,1.0166,1.6208
+Trainees against the population survey,Age,157.1953,76.4531,0.2871,1.7572,2.0561
+Trainees against the population survey,Schooling,633.3475,71.2078,1.0,1.1587,8.8943
+Trainees against the population survey,Origin,1383.6025,169.3114,1.0,1.0807,8.1719
+Trainees against the population survey,Marriage,1054.1212,83.6886,0.9551,1.2063,12.5958
+Trainees against the population survey,Earlier earnings,6831.1579,284.8873,1.0,1.1281,23.9785
+"The same, only people with a chance above 1%",Age,-169.8375,107.4575,0.8613,1.1257,-1.5805
+"The same, only people with a chance above 1%",Schooling,-48.2314,119.9847,0.2605,1.0675,-0.402
+"The same, only people with a chance above 1%",Origin,23.001,193.7526,0.0489,1.0796,0.1187
+"The same, only people with a chance above 1%",Marriage,-219.1571,90.6118,1.0,1.0684,-2.4186
+"The same, only people with a chance above 1%",Earlier earnings,1422.77,210.3867,1.0,1.0561,6.7626
+"The same, only people with a chance above 2%",Age,-206.7163,112.604,0.9801,1.1043,-1.8358
+"The same, only people with a chance above 2%",Schooling,79.831,145.5909,0.6275,1.0462,0.5483
+"The same, only people with a chance above 2%",Origin,-3.6976,169.125,0.014,1.0808,-0.0219
+"The same, only people with a chance above 2%",Marriage,-126.5319,102.522,1.0,1.0539,-1.2342
+"The same, only people with a chance above 2%",Earlier earnings,875.3987,235.9021,1.0,1.0439,3.7109
+"The same, only people with a chance above 5%",Age,-193.0285,119.6577,1.0,1.1272,-1.6132
+"The same, only people with a chance above 5%",Schooling,255.7932,194.6354,0.9935,1.0446,1.3142
+"The same, only people with a chance above 5%",Origin,-61.873,130.5056,0.5441,1.0694,-0.4741
+"The same, only people with a chance above 5%",Marriage,-158.0125,117.7502,1.0,1.0453,-1.3419
+"The same, only people with a chance above 5%",Earlier earnings,738.9349,278.3135,1.0,1.0308,2.655
+401(k) plan and savings,Income,-7137.311,620.9077,1.0,1.051,-11.495
+401(k) plan and savings,Age,222.0667,213.0307,0.3533,1.0665,1.0424
+401(k) plan and savings,Schooling,-898.7416,132.7343,0.9878,1.2068,-6.771
+401(k) plan and savings,Family,-93.4452,153.9953,0.3215,1.2793,-0.6068
+401(k) plan and savings,Other savings,-2823.374,423.9498,0.9779,1.08,-6.6597

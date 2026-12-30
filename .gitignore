@@ -1,0 +1,17 @@
+# The original answers (see data/README.md) and everything that holds single women
+data/raw/*
+!data/raw/.gitkeep
+artifacts/
+*.dta
+*.DTA
+*.parquet
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+paper/*.aux
+paper/*.log
+paper/*.out

@@ -1,0 +1,4 @@
+controls,truth,effect,se,left_of_treatment
+the confounder only,0.3,0.301593,0.017103,0.807598
+and a consequence of the treatment,0.3,0.285686,0.032949,0.217003
+and a consequence of both,0.3,-0.736509,0.008423,0.655476

@@ -1,0 +1,12 @@
+what,women,decision,reason
+Women who never married,,left out,The questions about a husband weren't put to them. My first version called them 'not selected' and filled the gaps with a category
+"Husband's schooling: code 97, 98 or a gap",234.0,"gap, with a mark",She doesn't know. 98 years at school is no number
+Her schooling: a gap,0.0,"gap, with a mark",Not answered
+Whether her father beat her mother: 'don't know',1905.0,a group of its own,"It is an answer, and often not a neutral one"
+Anaemia: no measurement,2647.0,left out of this outcome only,Blood wasn't taken or the value was impossible. My first version gave them a place between 'moderate' and 'not anaemic'
+"Height: refused, absent, or outside 100 to 220 cm",1731.0,left out of this outcome only,9994 to 9996 are codes
+Check-ups in the last pregnancy: 'don't know',264.0,left out of this outcome only,98 visits is a code
+Size of the last child: 'don't know',281.0,left out of this outcome only,8 is a code
+"Infection, sore or discharge: 'don't know' to all that isn't a yes",209.0,counted as no,As the survey does in its own report
+"Hurt, but she doesn't remember when it began",744.0,left out of the dated analysis,Without a date nobody can say what came first
+Husband's age,,not used,"Only asked of women who still live in the marriage, so a gap would give away a separation, which can be a consequence of the violence"
