@@ -47,7 +47,7 @@ def facts() -> list[tuple[str, str]]:
     share = lambda k: f"{100 * causes.share[k]:.1f}%"
     out += [
         ("rcw", f"{read('graph_nodes').women[0]:,}"), ("rw", f"{(pair < 0.05).sum()} of {len(lines)} pairs"), ("rw", f"{len(stand)} lines"), ("r", f"{stand['from'].notna().sum()} of the {len(stand)} lines"),
-        ("rcw", f"{blind.right.sum()} of {len(blind)}"), ("r", f"{(stand.in_halves >= 0.9).sum()} of the {len(stand)} lines"), ("rw", share("childhood")), ("rw", share("drinking")), ("r", share("age")), ("r", share("marriage")),
+        ("rcw", f"{blind.right.sum()} of {len(blind)}"), ("r", f"{(stand.in_halves >= 0.9).sum()} of the {len(stand)} lines"), ("r", share("childhood")), ("r", share("drinking")), ("r", share("age")), ("r", share("marriage")),
         ("rcw", f"{100 * ours.false_line.max():.1f}%"), ("rcw", f"{100 * usual.false_line.min():.1f} to {100 * usual.false_line.max():.1f}%"), ("rc", f"{100 * ours[ours.curved].recall.min():.0f} to {100 * ours[ours.curved].recall.max():.1f}%"),
         ("r", f"**{100 * held['the causes that the graph names']:.1f}**"), ("w", f"{100 * held['the causes that the graph names']:.1f} points"), ("r", f"| {100 * held['everything earlier']:.1f} |"),
     ]  # fmt: skip
@@ -66,7 +66,7 @@ def facts() -> list[tuple[str, str]]:
         ("w", f"{-height.raw:.2f} cm smaller"),
         ("w", f"with all eight circumstances it’s {-height.effect:.2f}"),
         ("w", f"{100 * care.raw:.0f} → {100 * care.effect:.0f}"),
-        ("w", f"Of {100 * home.raw:.1f} points nothing is left"),
+        ("w", f"Of {100 * home.raw:.1f} points in births outside a facility nothing is left"),
         ("r", f"it's {100 * sti.same_interviewer:.1f} (±{196 * sti.same_interviewer_se:.1f})"),
         ("w", f"it’s {100 * sti.same_interviewer:.1f}."),
         ("rmw", f"{100 * sti.base:.0f}"),
@@ -90,12 +90,9 @@ def facts() -> list[tuple[str, str]]:
         ("r", f"her childhood home {-100 * book.phi['sti', 'childhood']:.1f}, his drinking {-100 * book.phi['sti', 'drinking']:.1f}"),
         ("r", f"wealth {high('wealth'):.2f}, the place {high('place'):.2f}, the husband's work {high('husband'):.2f}"),
     ]
-    tau = 100 * read("coalitions").query("outcome == 'care'").set_index("coalition").tau
-    out.append(("w", f"Her schooling alone takes {tau[0] - tau[1 << 2]:.1f} points"))
-    assert abs(tau[255] - tau[255 - (1 << 2)]) < 0.1, "'as the last of the eight it takes nothing' has to change"
 
     hidden = book.loc[("height", "marriage")]
-    out += [("rw", f"{hidden.phi:.2f} cm")]
+    out += [("r", f"{hidden.phi:.2f} cm")]
     assert round(hidden.max_z) == 7, "'one of its steps is 7 standard errors long' has to change"
 
     # the placebos
@@ -117,7 +114,6 @@ def facts() -> list[tuple[str, str]]:
     out += [
         ("rcw", f"{job.effect:,.0f}"), ("rcw", f"{job.truth:,.0f}"), ("rcw", f"{-job.raw:,.0f}"), ("rc", f"(±{1.96 * job.se:,.0f})"),
         ("rw", f"{plan.raw:,.0f}"), ("rw", f"{plan.effect:,.0f}"), ("r", f"(±{1.96 * plan.se:,.0f})"), ("r", f"{-rows['401(k) plan and savings', 'Income']:,.0f}"),
-        ("w", f"{rows['Trainees against the population survey', 'Earlier earnings']:,.0f} dollars of the gap"),
     ]  # fmt: skip
     assert 0.25 < abs(job.effect - job.truth) / job.truth_se < 0.4, "'a third of a standard error' has to change"
 

@@ -14,7 +14,7 @@ REDDISH = "#a8432e"  # for words
 END, MID, BOLD = 'text-anchor="end"', 'text-anchor="middle"', 'class="strong"'
 SHORT = {
     "childhood": "Her childhood home", "caste": "Caste and religion", "schooling": "Her schooling", "marriage": "Age and marriage",
-    "husband": "Husband’s school, work", "drinking": "His drinking", "wealth": "Wealth", "place": "The place",
+    "husband": "His school, work", "drinking": "His drinking", "wealth": "Wealth", "place": "The place",
 }  # fmt: skip
 PICTURES = {}
 
@@ -68,7 +68,7 @@ def outcomes() -> pd.DataFrame:
 
 
 FEATURE = {  # the features in few words
-    "childhood": "Violence in childhood", "age": "Age", "schooling": "Schooling", "marriage": "Age at marriage", "husband": "Husband’s schooling", "drinking": "His drinking", "wealth": "Wealth",
+    "childhood": "Violence in childhood", "age": "Age", "schooling": "Schooling", "marriage": "Age at marriage", "husband": "His schooling", "drinking": "His drinking", "wealth": "Wealth",
     "media": "News, radio, TV", "control": "His control", "violence": "Violence", "accepts": "Accepts beating", "say": "Say in decisions", "children": "Children", "tobacco": "Tobacco",
     "obstacles": "Obstacles to care", "infection": "Infection", "haemoglobin": "Haemoglobin", "bmi": "Body mass index",
 }  # fmt: skip
@@ -217,7 +217,8 @@ def causesofit(folder: Path) -> None:
     """The neighbourhood of the violence, with the direct effect on each arrow, its Shapley share and how often it comes back."""
     arrows, lines = read("graph_arrows"), read("graph_lines").set_index(["first", "second"])
     into, out = arrows[arrows.to == "violence"].set_index("from").sort_values("share", ascending=False), arrows[arrows["from"] == "violence"].set_index("to")
-    words = {"childhood": "Violence in childhood", "drinking": "His drinking, each step", "age": "Her age, each year", "marriage": "Age at marriage, each year"}
+    words = {"childhood": "Violence in childhood", "drinking": "His drinking", "age": "Her age", "marriage": "Age at marriage"}
+    unit = {"childhood": " points", "drinking": " a step", "age": " a year", "marriage": " a year"}
     box = lambda x, y, w, h, fill: f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" fill="{fill}"/>'
     s, left, right, middle = "", 342, 458, 178
 
@@ -230,7 +231,7 @@ def causesofit(folder: Path) -> None:
     for k, (name, r) in enumerate(into.iterrows()):
         y, i = 42 + 92 * k, 0.9 * k
         s += box(0, y - 29, 206, 58, "#fff") + t(12, y - 5, words[name], 'font-weight="700"')
-        s += t(12, y + 17, f"{signed(100 * r.effect, 0 if abs(r.effect) > 0.02 else 1)} points, share {100 * r.share:.1f}%")
+        s += t(12, y + 17, f"{signed(100 * r.effect, 0 if abs(r.effect) > 0.02 else 1)}{unit[name]}, share {100 * r.share:.1f}%")
         s += arrow(209, y, left - 3, middle - 18 + 12 * k, B, 1.6 + 26 * np.sqrt(r.share), i)
     e = out.loc["infection"]
     s += box(left, middle - 32, right - left, 64, R) + t((left + right) / 2, middle + 6, "Violence", f'{MID} font-weight="700" fill="#fff"')
@@ -243,7 +244,7 @@ def causesofit(folder: Path) -> None:
     again = lines.in_halves
     save(
         folder, "causesofit", "What leads to the violence, and what it leads to",
-        "Four arrows lead to the violence. " + ". ".join(f"{words[k]} {signed(100 * r.effect)} points with a Shapley share of {100 * r.share:.1f} percent" for k, r in into.iterrows())
+        "Four arrows lead to the violence. " + ". ".join(f"{words[k]} {signed(100 * r.effect)}{unit[k]} with a Shapley share of {100 * r.share:.1f} percent" for k, r in into.iterrows())
         + f". One arrow leads from the violence to infections, {signed(100 * e.effect)} points. His control, her view of beating and her say in decisions are joined without a direction. The arrow from her age at marriage returns in {100 * again[('marriage', 'violence')]:.0f} of 100 random halves of the villages.",
         s, 384,
     )  # fmt: skip
@@ -390,7 +391,7 @@ def knowntruth(folder: Path) -> None:
 def badcontrol(folder: Path) -> None:
     """The first version: what each 'control' that belongs to the violence does to the effect, and what is left to compare."""
     f = read("first_version").query("outcome == 'sti'").reset_index(drop=True)
-    names = [("eight", "circumstances"), ("+ how", "controlling he is"), ("+ emotional", "violence"), ("+ whether", "she’s afraid"), ("+ asked", "about help")]
+    names = [("the eight", "of before"), ("+ his", "control"), ("+ emotional", "violence"), ("+ whether", "she’s afraid"), ("+ asked", "about help")]
     X, Y = lambda k: 92 + k * 104, lambda v: 150 - v * 15.5
     s = "".join(line(44, Y(v), 548, Y(v), K, 1, f'stroke-opacity="{0.6 if v == 0 else 0.15}"') + t(36, Y(v) + 5, signed(v, 0), END) for v in (-4, 0, 4, 8))
     s += t(44, 16, "Effect on infections, in points", BOLD) + drawn([(X(k), Y(100 * v)) for k, v in enumerate(f.effect)], R, 3, 1)
