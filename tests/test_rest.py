@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from causal_ledger import decide, features, graph, jobs, simulate
+from causal_ledger import decide, features, jobs, simulate
 from causal_ledger import settings as s
 from causal_ledger.ledger import build
 
@@ -61,19 +61,6 @@ def test_splines_are_straight_at_the_ends_and_mark_gaps():
     assert b.shape == (201, 5) and b[-1, -1] == 1
     end = b[195:200, 1:-1]
     np.testing.assert_allclose(np.diff(end, 2, axis=0), 0, atol=1e-6)
-
-
-def test_graph_keeps_the_order_of_a_life():
-    pytest.importorskip("causallearn")
-    g = np.random.default_rng(1)
-    n = 3000
-    t = pd.DataFrame({k: g.standard_normal(n) for group in graph.TIERS for k in group})
-    t["Violence"] += t["His drinking"]
-    t["Infection or symptoms"] += t["Violence"]
-    found = graph.search(t[[k for group in graph.TIERS for k in group]])
-    assert ("Violence", "Infection or symptoms", True) in found
-    assert ("His drinking", "Violence", True) in found
-    assert not any(a == "Violence" and b in ("His drinking", "Wealth") for a, b, _ in found)
 
 
 def test_the_service():

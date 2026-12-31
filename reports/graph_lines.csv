@@ -1,0 +1,154 @@
+first,second,gain_weakest,gain_back,z_weakest,others_in,z_trees,p_holm,line,from,to,in_halves,direction_in_halves
+childhood,age,6e-06,3e-05,0.0,marriage; drinking; wealth; say; tobacco; obstacles; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+childhood,schooling,5.7e-05,0.000154,1.981085,husband; drinking; wealth; violence; accepts; say; tobacco; obstacles; haemoglobin,,1.0,False,,,0.0,0.0
+childhood,marriage,1e-06,5.5e-05,0.0,age; drinking; media; violence; accepts; say; children; tobacco; obstacles; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+childhood,husband,0.0,1.3e-05,0.0,age; schooling; drinking; wealth; control; violence; accepts; say; children; tobacco; obstacles; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+childhood,drinking,0.002785,0.003052,10.906399,schooling; marriage; husband; wealth; media; control; violence; say; tobacco; obstacles; infection; bmi,10.948228,0.0,True,childhood,drinking,1.0,1.0
+childhood,wealth,1.9e-05,0.000157,1.721104,age; schooling; marriage; husband; media; control; violence; accepts; tobacco; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+childhood,media,2e-06,0.000111,0.662561,schooling; marriage; drinking; children; tobacco; infection,,1.0,False,,,0.0,0.0
+childhood,control,0.001504,0.001752,7.287182,age; husband; drinking; wealth; violence; accepts; say; tobacco; infection; haemoglobin; bmi,7.445546,0.0,True,childhood,control,1.0,1.0
+childhood,violence,0.032993,0.03686,30.96338,schooling; marriage; husband; drinking; wealth; media; control; accepts; say; tobacco; infection,31.189818,0.0,True,childhood,violence,1.0,1.0
+childhood,accepts,0.000607,0.001537,6.976267,schooling; wealth; control; violence; say; tobacco; obstacles; infection,7.123102,0.0,True,childhood,accepts,0.95,0.95
+childhood,say,1.3e-05,7.1e-05,0.091432,age; schooling; marriage; drinking; control; violence; accepts; children; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+childhood,children,0.0,0.000166,0.0,age; husband; drinking; wealth; control; violence; accepts; say; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+childhood,tobacco,7.8e-05,7.5e-05,1.908041,schooling; husband; drinking; wealth; media; control; violence; accepts; obstacles; infection; haemoglobin,,1.0,False,,,0.0,0.0
+childhood,obstacles,4e-06,0.000173,0.878367,schooling; marriage; husband; wealth; violence; accepts; say; tobacco; infection; bmi,,1.0,False,,,0.0,0.0
+childhood,infection,0.003039,0.002888,10.366858,age; marriage; drinking; control; violence; accepts; say; tobacco; haemoglobin,10.020612,0.0,True,childhood,infection,1.0,1.0
+childhood,haemoglobin,3.7e-05,0.00011,0.950091,age; schooling; marriage; drinking; wealth; control; violence; say; children; tobacco; infection,,1.0,False,,,0.0,0.0
+childhood,bmi,3e-06,0.000103,0.80405,age; drinking; wealth; control; violence; say,,1.0,False,,,0.0,0.0
+age,schooling,0.017699,0.028331,37.065788,husband; drinking; control; violence; accepts; children; tobacco; infection,37.065788,0.0,True,age,schooling,1.0,1.0
+age,marriage,0.012793,0.027356,35.269061,childhood; wealth; control; accepts; say; tobacco; infection; bmi,36.20441,0.0,True,age,marriage,1.0,1.0
+age,husband,0.000818,0.001619,10.257484,schooling; marriage; drinking; wealth; media; violence; children; tobacco; infection,11.162883,0.0,True,age,husband,1.0,1.0
+age,drinking,0.000501,0.000385,4.443298,childhood; control; violence; accepts; children; infection; bmi,4.819614,0.00085,True,age,drinking,0.25,0.25
+age,wealth,0.000569,0.000592,4.888196,marriage; drinking; control; violence; tobacco; bmi,5.435686,0.0001,True,age,wealth,0.575,0.575
+age,media,0.000489,0.000298,4.948681,schooling; marriage; husband; drinking; violence; say; tobacco; obstacles; haemoglobin; bmi,4.136544,0.003244,True,age,media,0.375,0.375
+age,control,5.4e-05,0.0001,0.052604,childhood; marriage; drinking; wealth; media; say; infection,,1.0,False,,,0.0,0.0
+age,violence,0.001759,0.000278,10.01935,schooling; drinking; media; children; tobacco; infection,8.739681,0.0,True,age,violence,1.0,1.0
+age,accepts,3.3e-05,4.4e-05,0.0,schooling; marriage; drinking; control; say; children; haemoglobin,,1.0,False,,,0.0,0.0
+age,say,0.003079,0.001604,11.440972,childhood; marriage; wealth; children; tobacco; obstacles; infection; haemoglobin; bmi,11.550975,0.0,True,age,say,1.0,1.0
+age,children,0.120556,0.109856,37.065788,childhood; schooling; control; violence; accepts; say; tobacco; infection; bmi,37.065788,0.0,True,age,children,1.0,1.0
+age,tobacco,0.000714,0.000484,5.564664,schooling; marriage; media; violence; say; children,6.088255,3e-06,True,age,tobacco,0.825,0.825
+age,obstacles,8.8e-05,5.5e-05,0.32926,childhood; marriage; wealth; accepts; say; children; tobacco; bmi,,1.0,False,,,0.0,0.0
+age,infection,5.5e-05,4e-06,0.0,childhood; schooling; marriage; drinking; control; violence; say; children; obstacles; haemoglobin,,1.0,False,,,0.0,0.0
+age,haemoglobin,0.000414,0.00071,5.675231,childhood; schooling; accepts; tobacco; infection; bmi,6.151444,1e-06,True,age,haemoglobin,0.55,0.55
+age,bmi,0.029998,0.025138,37.065788,childhood; wealth; control; say; children; obstacles; infection; haemoglobin,37.065788,0.0,True,age,bmi,1.0,1.0
+schooling,marriage,0.030267,0.010555,36.756921,childhood; husband; wealth; media; control; violence; say; children; obstacles; infection; haemoglobin,35.837764,0.0,True,schooling,marriage,1.0,1.0
+schooling,husband,0.111527,0.08763,37.065788,childhood; age; marriage; drinking; wealth; media; control; violence; accepts; children; tobacco; obstacles; haemoglobin; bmi,37.065788,0.0,True,schooling,husband,1.0,1.0
+schooling,drinking,0.000161,2.9e-05,2.33693,childhood; husband; media; control; violence; children; obstacles; infection; bmi,,1.0,False,,,0.0,0.0
+schooling,wealth,0.007207,0.005082,21.620326,childhood; marriage; husband; drinking; media; control; violence; accepts; children; tobacco; obstacles; infection; haemoglobin,22.589104,0.0,True,schooling,wealth,1.0,1.0
+schooling,media,0.068337,0.048685,37.065788,age; marriage; husband; wealth; accepts; say; children; obstacles; infection; haemoglobin; bmi,37.065788,0.0,True,schooling,media,1.0,1.0
+schooling,control,3.9e-05,4.1e-05,0.114153,childhood; age; drinking; wealth; violence; accepts; infection; haemoglobin,,1.0,False,,,0.0,0.0
+schooling,violence,4.9e-05,1.8e-05,0.936856,childhood; age; marriage; husband; drinking; wealth; accepts; say; children; tobacco; obstacles; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+schooling,accepts,0.00074,0.000378,5.950494,childhood; age; marriage; husband; wealth; media; control; violence; say; tobacco; obstacles; infection; bmi,6.672531,0.0,True,schooling,accepts,0.9,0.9
+schooling,say,5.8e-05,3.2e-05,0.487086,childhood; marriage; media; control; violence; accepts; children; tobacco; obstacles; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+schooling,children,0.002736,0.003736,18.885041,age; marriage; husband; drinking; wealth; media; violence; say; tobacco; obstacles; haemoglobin; bmi,17.7933,0.0,True,schooling,children,1.0,1.0
+schooling,tobacco,0.001007,0.0003,7.462909,childhood; age; marriage; husband; wealth; accepts; children; haemoglobin; bmi,6.67687,0.0,True,schooling,tobacco,0.825,0.825
+schooling,obstacles,0.00029,0.000161,3.509308,husband; wealth; media; control; accepts; say; infection; haemoglobin,2.955439,0.256024,False,,,0.025,0.025
+schooling,infection,3.6e-05,1e-06,0.0,age; husband; wealth; media; control; violence; accepts; haemoglobin,,1.0,False,,,0.0,0.0
+schooling,haemoglobin,9.9e-05,4.6e-05,1.145223,childhood; age; husband; drinking; wealth; media; control; violence; say; children; tobacco; obstacles; infection,,1.0,False,,,0.0,0.0
+schooling,bmi,0.000113,4.5e-05,1.201584,marriage; drinking; media; violence; accepts; say; tobacco; obstacles; infection; haemoglobin,,1.0,False,,,0.0,0.0
+marriage,husband,0.000158,0.000355,3.872063,age; schooling; media; violence; say; children; tobacco; haemoglobin,4.816212,0.009821,True,,,0.05,0.025
+marriage,drinking,0.000108,3.6e-05,0.84363,childhood; age; schooling; media; violence; children; tobacco; bmi,,1.0,False,,,0.0,0.0
+marriage,wealth,0.000138,0.000553,4.404374,childhood; schooling; husband; media; control; obstacles; bmi,3.259318,0.094928,False,,,0.1,0.1
+marriage,media,0.000113,0.00024,2.781067,age; schooling; husband; drinking; wealth; accepts; children; obstacles; infection,,0.428026,False,,,0.025,0.025
+marriage,control,6.2e-05,0.000103,0.536977,age; schooling; wealth; media; violence; say; children; tobacco; obstacles; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+marriage,violence,0.000577,0.000321,4.69171,childhood; schooling; husband; media; control; children; obstacles; infection; bmi,4.891298,0.000263,True,marriage,violence,0.2,0.2
+marriage,accepts,5.6e-05,7.1e-05,0.0,schooling; media; violence; bmi,,1.0,False,,,0.0,0.0
+marriage,say,6e-05,2.9e-05,0.0,age; husband; drinking,,1.0,False,,,0.0,0.0
+marriage,children,0.026231,0.032773,36.974784,childhood; schooling; husband; media; violence; obstacles; infection; haemoglobin,37.065788,0.0,True,marriage,children,1.0,1.0
+marriage,tobacco,3.9e-05,2e-06,0.0,childhood; age; schooling; drinking; control; violence; say; children; obstacles,,1.0,False,,,0.0,0.0
+marriage,obstacles,0.000144,0.000156,1.171118,age; media; control; violence; accepts; say; children; haemoglobin,,1.0,False,,,0.0,0.0
+marriage,infection,2.3e-05,3e-06,0.0,childhood; schooling; drinking; wealth; media; control; violence; accepts; say; children; tobacco; obstacles; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+marriage,haemoglobin,4.2e-05,5.6e-05,0.0,childhood; schooling; husband; drinking; media; violence; children; infection; bmi,,1.0,False,,,0.0,0.0
+marriage,bmi,9.1e-05,1.4e-05,0.52272,childhood; age; violence; say; tobacco; obstacles,,1.0,False,,,0.0,0.0
+husband,drinking,0.003386,0.001564,13.937796,childhood; schooling; wealth; media; control; violence; say; children; tobacco; infection; bmi,13.618789,0.0,True,husband,drinking,1.0,1.0
+husband,wealth,0.027797,0.024734,37.065788,childhood; age; schooling; drinking; media; control; violence; accepts; say; children; tobacco; obstacles; infection; haemoglobin; bmi,37.065788,0.0,True,husband,wealth,1.0,1.0
+husband,media,0.001529,0.000938,9.493599,age; schooling; marriage; wealth; accepts; children; obstacles; haemoglobin; bmi,9.730986,0.0,True,husband,media,1.0,1.0
+husband,control,5.5e-05,7.2e-05,0.052244,drinking; wealth; violence; accepts; say; obstacles; infection; haemoglobin,,1.0,False,,,0.0,0.0
+husband,violence,0.000264,0.00015,3.394396,childhood; age; schooling; marriage; drinking; wealth; control; accepts; children; tobacco; haemoglobin; bmi,,0.059151,False,,,0.05,0.05
+husband,accepts,5e-05,5.1e-05,0.013089,childhood; age; schooling; marriage; wealth; media; control; violence; children; obstacles; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+husband,say,3.5e-05,3.8e-05,0.0,childhood; marriage; drinking; wealth; accepts; tobacco; obstacles; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+husband,children,0.001413,0.001196,8.81564,age; schooling; marriage; drinking; wealth; media; violence; accepts; tobacco; obstacles; infection; haemoglobin; bmi,9.420548,0.0,True,husband,children,1.0,1.0
+husband,tobacco,0.001352,0.000574,7.275328,childhood; age; schooling; marriage; drinking; wealth; violence; say; children; haemoglobin; bmi,6.587967,0.0,True,husband,tobacco,1.0,1.0
+husband,obstacles,0.000246,0.000183,2.037222,schooling; wealth; media; control; violence; accepts; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+husband,infection,5.9e-05,5e-06,0.0,schooling; wealth,,1.0,False,,,0.0,0.0
+husband,haemoglobin,0.000102,6.2e-05,0.847169,age; schooling; marriage; wealth; media; control; violence; children; tobacco; obstacles; infection; bmi,,1.0,False,,,0.0,0.0
+husband,bmi,6.3e-05,0.000174,2.245685,marriage; wealth; media; accepts; tobacco; obstacles; haemoglobin,,1.0,False,,,0.0,0.0
+drinking,wealth,0.000675,0.001148,6.117853,age; husband; control; violence; children; tobacco; obstacles; bmi,6.013039,0.0,True,,,0.825,0.8
+drinking,media,7.6e-05,0.000265,2.547245,childhood; schooling; marriage; say; tobacco; obstacles,,0.825186,False,,,0.025,0.025
+drinking,control,0.007145,0.005971,15.323985,childhood; age; schooling; husband; wealth; violence; say; tobacco; obstacles; infection,15.612786,0.0,True,drinking,control,1.0,1.0
+drinking,violence,0.023801,0.025676,31.009034,childhood; age; schooling; marriage; husband; wealth; media; control; say; children; tobacco; obstacles; infection; haemoglobin; bmi,31.986044,0.0,True,drinking,violence,1.0,1.0
+drinking,accepts,2.2e-05,5.3e-05,0.0,childhood; schooling; control; say; tobacco; obstacles; infection; bmi,,1.0,False,,,0.0,0.0
+drinking,say,0.000681,0.00042,5.131134,wealth; media; control; children; obstacles; infection,5.173405,2.9e-05,True,drinking,say,0.375,0.375
+drinking,children,8.4e-05,0.000393,1.737472,age; marriage; husband; wealth; violence; accepts; tobacco; obstacles; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+drinking,tobacco,0.004655,0.004277,12.790851,childhood; husband; wealth; media; control; violence; say; children; obstacles; infection; haemoglobin; bmi,12.683374,0.0,True,drinking,tobacco,1.0,1.0
+drinking,obstacles,0.000566,0.000393,4.480192,childhood; wealth; media; control; accepts; say; tobacco; infection,3.552343,0.033982,True,drinking,obstacles,0.225,0.225
+drinking,infection,0.00014,0.000102,1.944897,childhood; age; control; violence; tobacco; obstacles,,1.0,False,,,0.0,0.0
+drinking,haemoglobin,5e-06,1.7e-05,0.0,age; wealth; control; violence; accepts; say; children; tobacco,,1.0,False,,,0.0,0.0
+drinking,bmi,0.000142,0.000192,1.827329,childhood; wealth; control; tobacco; obstacles; infection; haemoglobin,,1.0,False,,,0.0,0.0
+wealth,media,0.042023,0.050882,37.065788,age; schooling; marriage; husband; accepts; children; obstacles; infection; bmi,37.065788,0.0,True,,,1.0,0.85
+wealth,control,0.000125,0.000192,1.663796,childhood; age; husband; drinking; violence; accepts; tobacco; obstacles; haemoglobin; bmi,,1.0,False,,,0.025,0.025
+wealth,violence,0.000222,0.000147,2.902536,childhood; schooling; husband; drinking; control; accepts; children; tobacco; obstacles; haemoglobin; bmi,,0.299825,False,,,0.05,0.05
+wealth,accepts,0.000463,0.000435,4.235407,childhood; age; schooling; marriage; husband; media; control; violence; tobacco; obstacles; haemoglobin,4.53833,0.002144,True,wealth,accepts,0.15,0.15
+wealth,say,6.9e-05,9e-06,0.076669,schooling; marriage; husband; media; tobacco; haemoglobin,,1.0,False,,,0.0,0.0
+wealth,children,0.000587,0.001085,6.943037,schooling; husband; drinking; media; say; tobacco; infection; haemoglobin; bmi,8.582782,0.0,True,wealth,children,0.875,0.875
+wealth,tobacco,0.003251,0.001468,9.061912,childhood; schooling; husband; drinking; control; violence; accepts; children; haemoglobin; bmi,7.269169,0.0,True,wealth,tobacco,1.0,1.0
+wealth,obstacles,0.009122,0.006846,19.13883,childhood; age; schooling; marriage; husband; drinking; media; control; violence; accepts; children; haemoglobin; bmi,19.469363,0.0,True,wealth,obstacles,1.0,1.0
+wealth,infection,3.4e-05,6e-06,0.0,age; schooling; husband; media,,1.0,False,,,0.0,0.0
+wealth,haemoglobin,0.000245,3.3e-05,2.346246,childhood; age; schooling; marriage; husband; drinking; control; say; children; tobacco; bmi,,1.0,False,,,0.0,0.0
+wealth,bmi,0.016184,0.01199,28.745884,age; schooling; marriage; husband; drinking; media; control; violence; children; tobacco; obstacles; haemoglobin,28.997068,0.0,True,wealth,bmi,1.0,1.0
+media,control,0.000142,0.000165,0.974652,age; say; obstacles; infection,,1.0,False,,,0.0,0.0
+media,violence,2.4e-05,2e-06,0.0,childhood; age; schooling; marriage,,1.0,False,,,0.0,0.0
+media,accepts,0.000333,3e-05,2.741608,age; schooling; marriage; husband; wealth; control; say; children; obstacles,,0.470773,False,,,0.05,0.05
+media,say,0.001334,0.000985,6.665346,age; schooling; drinking; accepts; tobacco; obstacles; bmi,6.690074,0.0,True,media,say,0.875,0.875
+media,children,0.00067,0.000462,5.868131,age; schooling; marriage; husband; wealth; control; accepts; obstacles; infection; haemoglobin; bmi,5.147651,2.7e-05,True,media,children,0.65,0.65
+media,tobacco,6e-05,1e-06,0.268719,childhood; age; schooling; marriage; drinking; say; obstacles,,1.0,False,,,0.0,0.0
+media,obstacles,0.001173,0.000454,5.503667,schooling; husband; wealth; accepts; say; tobacco; bmi,5.441955,5e-06,True,media,obstacles,0.575,0.575
+media,infection,0.000744,0.000426,5.171061,childhood; age; schooling; marriage; husband; drinking; wealth; control; violence; children; tobacco,4.338315,0.001364,True,media,infection,0.5,0.5
+media,haemoglobin,9.2e-05,6.2e-05,0.701864,childhood; age; schooling; husband; violence; accepts; children; tobacco; infection; bmi,,1.0,False,,,0.0,0.0
+media,bmi,0.000342,0.000282,3.402027,husband; wealth; accepts; say; obstacles; haemoglobin,,0.058193,False,,,0.025,0.025
+control,violence,0.035135,0.03408,34.802407,childhood; marriage; husband; drinking; wealth; accepts; say; tobacco; obstacles; infection; bmi,34.718942,0.0,True,,,1.0,1.0
+control,accepts,0.019343,0.017266,21.350246,childhood; husband; wealth; violence; say; tobacco; obstacles; infection; haemoglobin,21.175288,0.0,True,,,1.0,0.85
+control,say,0.004339,0.003776,10.973331,childhood; age; marriage; husband; drinking; wealth; violence; accepts; obstacles; infection; haemoglobin; bmi,10.451319,0.0,True,,,1.0,0.95
+control,children,8.1e-05,0.000133,0.0,childhood; drinking; media; say; obstacles; infection; haemoglobin,,1.0,False,,,0.0,0.0
+control,tobacco,0.000411,7e-06,2.777447,childhood; marriage; drinking; media; violence; accepts; say; obstacles; haemoglobin,,0.428026,False,,,0.025,0.025
+control,obstacles,0.006124,0.005765,13.376031,age; husband; drinking; wealth; violence; accepts; say; infection; haemoglobin; bmi,13.365796,0.0,True,control,obstacles,1.0,1.0
+control,infection,0.008369,0.006332,14.085776,childhood; age; schooling; husband; drinking; media; violence; accepts; say; children; tobacco; obstacles; haemoglobin,13.862927,0.0,True,control,infection,1.0,1.0
+control,haemoglobin,9.5e-05,5.5e-05,0.003449,childhood; age; schooling; marriage; drinking; wealth; violence; say; tobacco; obstacles; infection; bmi,,1.0,False,,,0.0,0.0
+control,bmi,0.000107,6.9e-05,0.282751,childhood; age; marriage; wealth; violence; accepts; say; obstacles; haemoglobin,,1.0,False,,,0.0,0.0
+violence,accepts,0.003628,0.005536,14.657798,childhood; age; schooling; husband; wealth; control; say; children; tobacco; obstacles; infection,14.999625,0.0,True,,,1.0,1.0
+violence,say,0.000805,0.001338,7.4139,childhood; drinking; media; control; accepts; obstacles; infection; haemoglobin; bmi,7.300571,0.0,True,,,1.0,0.65
+violence,children,0.000407,0.000924,5.430702,childhood; age; schooling; marriage; husband; drinking; wealth; accepts; obstacles; haemoglobin; bmi,2.811803,0.394118,False,,,0.65,0.525
+violence,tobacco,0.000273,0.000235,3.428875,childhood; age; schooling; marriage; husband; drinking; wealth; media; control; accepts; children; obstacles; infection; haemoglobin; bmi,,0.053336,False,,,0.05,0.025
+violence,obstacles,0.0,0.000217,1.475106,childhood; age; schooling; marriage; drinking; wealth; media; control; accepts; say; tobacco; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+violence,infection,0.002068,0.001774,9.237006,childhood; drinking; control; accepts; say; tobacco; obstacles,9.032482,0.0,True,violence,infection,1.0,1.0
+violence,haemoglobin,9e-06,5.5e-05,0.0,childhood; schooling; husband; drinking; say; children; tobacco; obstacles; bmi,,1.0,False,,,0.0,0.0
+violence,bmi,0.0,3.3e-05,0.0,childhood; schooling; marriage; drinking; wealth; media; control; accepts; say; tobacco; obstacles; infection,,1.0,False,,,0.0,0.0
+accepts,say,0.004,0.003953,11.299259,childhood; drinking; media; control; violence; obstacles; infection; haemoglobin; bmi,11.882344,0.0,True,,,1.0,0.95
+accepts,children,7.1e-05,0.000192,0.0,childhood; schooling; drinking; media; violence; obstacles; bmi,,1.0,False,,,0.0,0.0
+accepts,tobacco,0.000467,0.000171,3.077465,childhood; age; schooling; wealth; control; violence; obstacles; infection,,0.173279,False,,,0.0,0.0
+accepts,obstacles,0.001,0.001519,6.202666,schooling; husband; wealth; media; control; violence; say; children; infection; haemoglobin; bmi,6.779312,0.0,True,accepts,obstacles,0.875,0.875
+accepts,infection,0.000994,0.000574,5.057023,childhood; control; violence; say; tobacco; obstacles,5.162938,4.3e-05,True,accepts,infection,0.45,0.45
+accepts,haemoglobin,5.2e-05,5.7e-05,0.0,childhood; age; marriage; wealth; say; infection,,1.0,False,,,0.0,0.0
+accepts,bmi,7.2e-05,5.8e-05,0.0,childhood; husband; media; control; say; tobacco; obstacles; haemoglobin,,1.0,False,,,0.0,0.0
+say,children,4e-05,0.000183,0.114135,age; schooling; marriage; drinking; wealth; media; control; infection; haemoglobin,,1.0,False,,,0.0,0.0
+say,tobacco,0.000162,6.7e-05,1.56701,age; marriage,,1.0,False,,,0.0,0.0
+say,obstacles,0.003419,0.00426,9.562272,age; schooling; marriage; drinking; media; control; accepts; tobacco; infection; haemoglobin; bmi,9.510424,0.0,True,say,obstacles,1.0,1.0
+say,infection,0.000187,0.000173,2.471211,childhood; age; marriage; wealth; control; violence; accepts; obstacles; haemoglobin; bmi,,0.996456,False,,,0.025,0.025
+say,haemoglobin,0.000126,0.000126,0.894071,childhood; schooling; marriage; wealth; control; violence; accepts; infection; bmi,,1.0,False,,,0.0,0.0
+say,bmi,5.4e-05,2.1e-05,0.0,age; schooling; marriage; drinking; media; control; violence; accepts; children; tobacco; obstacles; infection,,1.0,False,,,0.0,0.0
+children,tobacco,0.002288,0.000556,6.884475,childhood; age; schooling; marriage; husband; drinking; wealth; control; obstacles; infection; haemoglobin; bmi,4.232788,0.002147,True,,,0.8,0.625
+children,obstacles,0.000112,6.4e-05,0.0,age; schooling; drinking; wealth; media; control; violence; accepts; say; tobacco; infection; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+children,infection,6.4e-05,4e-06,0.0,age; marriage; wealth; control; say; haemoglobin; bmi,,1.0,False,,,0.0,0.0
+children,haemoglobin,0.000482,0.000241,2.518772,schooling; marriage; husband; drinking; wealth; violence; tobacco; obstacles,,0.883238,False,,,0.0,0.0
+children,bmi,0.001279,0.000734,6.757475,age; schooling; husband; drinking; wealth; media; violence; accepts; tobacco; obstacles; haemoglobin,6.37713,0.0,True,children,bmi,0.85,0.85
+tobacco,obstacles,1e-06,0.000152,0.31023,age; marriage; drinking; media; control; violence; accepts; say; children; infection; bmi,,1.0,False,,,0.0,0.0
+tobacco,infection,4.6e-05,4.7e-05,1.411618,childhood; drinking; violence; accepts; obstacles,,1.0,False,,,0.0,0.0
+tobacco,haemoglobin,0.00038,0.000537,4.040735,childhood; age; schooling; husband; wealth; media; control; violence; children; infection; bmi,3.658982,0.02279,True,tobacco,haemoglobin,0.05,0.05
+tobacco,bmi,0.000329,0.000943,5.438729,husband; drinking; wealth; infection; haemoglobin,4.984656,6.1e-05,True,tobacco,bmi,0.4,0.4
+obstacles,infection,0.000419,0.000304,3.240002,childhood; age; drinking; control; violence; accepts; say; tobacco,,0.100404,False,,,0.075,0.05
+obstacles,haemoglobin,0.000138,1.6e-05,0.576317,age; schooling; husband; control; violence; children; infection; bmi,,1.0,False,,,0.0,0.0
+obstacles,bmi,0.000225,0.00011,1.791591,childhood; age; schooling; marriage; husband; wealth; media; control; violence; accepts; say; children; infection; haemoglobin,,1.0,False,,,0.0,0.0
+infection,haemoglobin,8e-06,1.4e-05,0.0,tobacco,,1.0,False,,,0.0,0.0
+infection,bmi,2e-06,7.8e-05,0.397478,schooling; marriage; husband; drinking; violence; tobacco; haemoglobin,,1.0,False,,,0.0,0.0
+haemoglobin,bmi,0.005911,0.01014,21.33631,age; schooling; marriage; husband; drinking; wealth; media; control; violence; accepts; say; children; tobacco; obstacles,22.096069,0.0,True,,,1.0,0.875

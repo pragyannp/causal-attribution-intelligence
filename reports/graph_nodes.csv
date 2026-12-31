@@ -1,0 +1,19 @@
+feature,label,stage,unit,mean,spread,causes,foreseen_by_causes,foreseen_by_all,women
+childhood,Violence in her childhood home,Before she was grown,yes or no,0.17806,0.38256,0,0.0,0.07616,54820
+age,Her age,Before she was grown,years,33.99973,7.781,0,0.0,0.36288,54820
+schooling,Her schooling,Her youth,years,6.43646,5.17193,1,0.09357,0.55258,54820
+marriage,Her age at marriage,The wedding,years,18.90193,3.97389,2,0.1424,0.2307,54820
+husband,Her husband's schooling,The wedding,years,7.81085,4.92426,2,0.36493,0.41146,54820
+drinking,His drinking,The household,0 never to 3 often drunk,0.56775,0.96225,3,0.03106,0.08464,54820
+wealth,Wealth of the household,The household,index of the survey,0.15061,9.72738,3,0.26368,0.3617,54820
+media,"Newspaper, radio, television, internet",The household,0 to 4 of them,1.35828,1.0848,3,0.29832,0.3529,54820
+control,His controlling behaviour,The marriage,0 to 6 forms of it,1.01994,1.49029,2,0.03431,0.12441,54820
+violence,His violence,The marriage,yes or no,0.25317,0.43483,4,0.11678,0.18048,54820
+accepts,Beating seems justified to her,The marriage,0 to 5 occasions,0.88201,1.43458,3,0.01467,0.05737,54820
+say,Her say in decisions,The marriage,0 to 4 decisions,3.2365,1.29895,3,0.01082,0.03387,54820
+children,Number of children,The marriage,children,2.46178,1.4441,6,0.32132,0.32512,54820
+tobacco,Her use of tobacco,The marriage,yes or no,0.0815,0.27361,5,0.03726,0.04641,54820
+obstacles,Obstacles to medical care,Her health,0 to 6 big problems,1.38968,1.76792,6,0.04765,0.05026,54820
+infection,"Infection, sore or discharge",Her health,yes or no,0.13353,0.34014,5,0.02666,0.02847,54820
+haemoglobin,Haemoglobin,Her health,grams in a decilitre,11.57074,1.65042,2,0.00203,0.01709,54820
+bmi,Body mass index,Her health,kg per square metre,22.94872,4.34539,4,0.08271,0.09486,54820

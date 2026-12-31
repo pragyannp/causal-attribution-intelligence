@@ -1,5 +1,14 @@
 topic,what,value,sign,limit,passed
-Known truth,Worst of the 95% intervals: how often it holds the truth,0.9475,>=,0.93,True
+The Shapley test,A useless feature is called relevant this often (should be 5%),0.0555,<=,0.07,True
+The Shapley test,"Closed form of the critical value against the one that was seen, as a ratio",0.9552,>=,0.9,True
+The graph,"Share of invented worlds with a false line, in the worst setting",0.035,<=,0.05,True
+The graph,"Share of the true lines that are found, straight worlds with 8,000 people",0.9347,>=,0.9,True
+The graph,Lines between proteins that biologists don't know,1.0,<=,2.0,True
+The graph,Violence and infections stay joined in this share of 40 random halves,1.0,>=,0.9,True
+The graph,Violence and infections stay joined in both waves and with the survey's weights,1.0,>=,1.0,True
+The graph,"The causes it names, against everything earlier, effect on infections in points",0.061,<=,1.0,True
+The graph,"The causes it names, against the ledger, effect on infections in points",0.1731,<=,1.0,True
+Known truth,How often the worst of the 95% intervals holds the truth,0.9475,>=,0.93,True
 Known truth,"A shuffled, useless control is called useful this often (should be 5%)",0.05,<=,0.07,True
 Known truth,A control whose pushes cancel is still noticed this often,1.0,>=,0.95,True
 The experiment,"Miss of the ledger against the real experiment, in standard errors of the experiment",0.3327,<=,1.0,True

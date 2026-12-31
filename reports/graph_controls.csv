@@ -1,0 +1,13 @@
+outcome,held_fixed,features,effect,se,women
+infection,the place and the background,,0.07737,0.00419,54820
+infection,the causes that the graph names,childhood; age; marriage; drinking,0.06205,0.0043,54820
+infection,everything earlier,childhood; age; schooling; marriage; husband; drinking; wealth; media,0.06266,0.00431,54820
+infection,everything earlier and his control,childhood; age; schooling; marriage; husband; drinking; wealth; media; control,0.04495,0.0043,54820
+bmi,the place and the background,,-0.26515,0.04258,54820
+bmi,the causes that the graph names,childhood; age; marriage; drinking,-0.33053,0.04435,54820
+bmi,everything earlier,childhood; age; schooling; marriage; husband; drinking; wealth; media,-0.18122,0.04314,54820
+bmi,everything earlier and his control,childhood; age; schooling; marriage; husband; drinking; wealth; media; control,-0.16576,0.0441,54820
+haemoglobin,the place and the background,,-0.05762,0.0172,54820
+haemoglobin,the causes that the graph names,childhood; age; marriage; drinking,-0.04999,0.01817,54820
+haemoglobin,everything earlier,childhood; age; schooling; marriage; husband; drinking; wealth; media,-0.03633,0.01815,54820
+haemoglobin,everything earlier and his control,childhood; age; schooling; marriage; husband; drinking; wealth; media; control,-0.03142,0.01851,54820

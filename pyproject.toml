@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causal-attribution-intelligence"
-version = "1.0.0"
-description = "The causal ledger: Shapley attribution of a Double Machine Learning effect, with joint inference, a combinatorial placebo test, and an application to violence against women and their health in India."
+version = "2.0.0"
+description = "A causal graph from Shapley values, with a critical value in closed form and a placebo test over every coalition, and a causal ledger of Double Machine Learning effects. Applied to domestic violence and women's health in India."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

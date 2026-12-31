@@ -9,7 +9,9 @@ import pandas as pd
 from . import settings as s
 
 COLUMNS = """v008 v012 v021 v024 v025 v028 v044 v113 v116 v119 v120 v121 v122 v123 v124 v125 v127 v130 v133 v161 v191 v231 v438 v457 v501 v503 v509
-v511 v626a v705 v715 v763a v763b v763c b3_01 m10_1 m14_1 m15_1 m18_1 s116 s234 s728c s728d d005 d102 d104 d106 d107 d108 d109 d113 d114 d119y d121 d129""".split()
+v511 v626a v705 v715 v763a v763b v763c b3_01 m10_1 m14_1 m15_1 m18_1 s116 s234 s728c s728d d005 d102 d104 d106 d107 d108 d109 d113 d114 d119y d121 d129
+v157 v158 v159 v171a v201 v213 v445 v456 v463a v463b v463c v463d v463f v463g v463j v463k v463l v463x v467b v467c v467d v467e v467f v467g
+v743a v743b v743d v743f v744a v744b v744c v744d v744e""".split()
 LANDMARKS = {  # the moment before which the violence must have begun, for each outcome
     "sti": "a year before the interview", "loss": "five years before the interview", "anaemia": "a year before the interview", "unmet": "a year before the interview",
     "unplanned": "the last conception", "care": "the last conception", "home": "the last conception", "small": "the last conception", "height": "a year before the interview",

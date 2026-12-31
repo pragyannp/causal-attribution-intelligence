@@ -1,6 +1,6 @@
 # docker build -t causal-ledger .
-# docker run --rm -p 8000:8000 causal-ledger                                                         (the web service: your own table in, its ledger out)
-# docker run --rm causal-ledger simulations                                                          (the method on invented people, needs no data)
+# docker run --rm -p 8000:8000 causal-ledger                                                         (the web service, your own table in, its causal graph or its ledger out)
+# docker run --rm causal-ledger known_graphs                                                         (the graph on invented worlds, needs no data)
 FROM python:3.11-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app

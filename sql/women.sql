@@ -31,6 +31,15 @@ WITH coded AS (
         CASE WHEN s728d IN (0, 1) THEN s728d END AS thyroid, CASE WHEN s728c IN (0, 1) THEN s728c END AS asthma,
         CAST(v024 AS BIGINT) * 100000 + CAST(v028 AS BIGINT) AS interviewer,
         b3_01 AS last_birth,
+        -- the further features of the causal graph
+        CASE WHEN v157 IS NOT NULL THEN (v157 >= 1)::INT + (v158 >= 1)::INT + (v159 >= 1)::INT + COALESCE(v171a >= 1, FALSE)::INT END AS media,  -- newspaper, radio, television, internet
+        CASE WHEN v743a IS NOT NULL THEN (v743a <= 3)::INT + COALESCE(v743b <= 3, FALSE)::INT + COALESCE(v743d <= 3, FALSE)::INT + COALESCE(v743f <= 3, FALSE)::INT END AS say,  -- her health care, large purchases, visits to her family, his earnings
+        COALESCE(v744a = 1, FALSE)::INT + COALESCE(v744b = 1, FALSE)::INT + COALESCE(v744c = 1, FALSE)::INT + COALESCE(v744d = 1, FALSE)::INT + COALESCE(v744e = 1, FALSE)::INT AS accepts,
+        v201 AS children, COALESCE(v213 = 1, FALSE)::INT AS pregnant,
+        GREATEST(v463a = 1, v463b = 1, v463c = 1, v463d = 1, v463f = 1, v463g = 1, v463j = 1, v463k = 1, v463l = 1, v463x = 1)::INT AS tobacco,
+        (v467b = 1)::INT + (v467c = 1)::INT + (v467d = 1)::INT + (v467e = 1)::INT + (v467f = 1)::INT + (v467g = 1)::INT AS obstacles,  -- "a big problem": permission, money, distance, transport, going alone, no woman to treat her
+        CASE WHEN v456 BETWEEN 20 AND 200 THEN v456 / 10.0 END AS haemoglobin,
+        CASE WHEN v445 BETWEEN 1200 AND 6000 THEN v445 / 100.0 END AS bmi,
         -- what my first version had among its "controls", although violence is part of them or changes them
         d102 AS controlling, d104 AS emotional, d129 AS afraid, (d119y IS NOT NULL)::INT AS asked_about_help, COALESCE(1 - d119y, 0) AS sought_help
     FROM raw

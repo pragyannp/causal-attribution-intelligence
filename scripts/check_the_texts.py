@@ -34,6 +34,24 @@ def facts() -> list[tuple[str, str]]:
     out += [("rcmw", f"{all_women.women:,.0f}"), ("r", f"{100 * all_women.share_hurt:.1f}%"), ("rc", f"{sti.women:,.0f}")]
     assert round(10 * all_women.share_hurt) == 3 and abs(official.share_hurt - 0.293) < 0.005, "'three in ten' has to change"
 
+    # the causal graph
+    lines, test, arrows, known, blind = read("graph_lines"), read("graph_shapley"), read("graph_arrows"), read("graph_known"), read("graph_blind_order")
+    pair = test.assign(pair=[" ".join(sorted(x)) for x in zip(test["from"], test.to, strict=True)]).groupby("pair").p_holm.min()
+    stand, held = lines[lines.line], read("graph_controls").query("outcome == 'infection'").set_index("held_fixed").effect
+    causes = arrows[arrows.to == "violence"].set_index("from")
+    assert set(causes.index) == {"childhood", "drinking", "age", "marriage"}, "the direct causes of the violence have changed"
+    assert arrows[arrows["from"] == "violence"].to.tolist() == ["infection"], "what the violence leads to has changed"
+    loose = lines[lines.line & lines["from"].isna() & ((lines["first"] == "violence") | (lines.second == "violence"))]
+    assert set(loose["first"]) | set(loose.second) == {"violence", "control", "accepts", "say"}, "the open lines of the violence have changed"
+    ours, usual = known[known.method == "Shapley graph"], known[known.method == "PC, 5%"]
+    share = lambda k: f"{100 * causes.share[k]:.1f}%"
+    out += [
+        ("rcw", f"{read('graph_nodes').women[0]:,}"), ("rw", f"{(pair < 0.05).sum()} of {len(lines)} pairs"), ("rw", f"{len(stand)} lines"), ("r", f"{stand['from'].notna().sum()} of the {len(stand)} lines"),
+        ("rcw", f"{blind.right.sum()} of {len(blind)}"), ("r", f"{(stand.in_halves >= 0.9).sum()} of the {len(stand)} lines"), ("rw", share("childhood")), ("rw", share("drinking")), ("r", share("age")), ("r", share("marriage")),
+        ("rcw", f"{100 * ours.false_line.max():.1f}%"), ("rcw", f"{100 * usual.false_line.min():.1f} to {100 * usual.false_line.max():.1f}%"), ("rc", f"{100 * ours[ours.curved].recall.min():.0f} to {100 * ours[ours.curved].recall.max():.1f}%"),
+        ("r", f"**{100 * held['the causes that the graph names']:.1f}**"), ("w", f"{100 * held['the causes that the graph names']:.1f} points"), ("r", f"| {100 * held['everything earlier']:.1f} |"),
+    ]  # fmt: skip
+
     # eight outcomes, before and after
     for k, r in o.iterrows():
         if isinstance(r.verdict, str):

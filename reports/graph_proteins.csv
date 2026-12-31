@@ -1,0 +1,5 @@
+method,lines,known,not_known,missed
+Shapley graph,10,9,1,11
+Shapley value alone,10,9,1,11
+"PC, 5%",9,8,1,12
+"PC, 1%",9,8,1,12

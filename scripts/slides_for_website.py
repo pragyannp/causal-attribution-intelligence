@@ -67,6 +67,188 @@ def outcomes() -> pd.DataFrame:
     return read("outcomes").set_index("outcome")
 
 
+FEATURE = {  # the features in few words
+    "childhood": "Violence in childhood", "age": "Age", "schooling": "Schooling", "marriage": "Age at marriage", "husband": "Husband’s schooling", "drinking": "His drinking", "wealth": "Wealth",
+    "media": "News, radio, TV", "control": "His control", "violence": "Violence", "accepts": "Accepts beating", "say": "Say in decisions", "children": "Children", "tobacco": "Tobacco",
+    "obstacles": "Obstacles to care", "infection": "Infection", "haemoglobin": "Haemoglobin", "bmi": "Body mass index",
+}  # fmt: skip
+
+
+def percent(v: float) -> str:
+    return f"{100 * v:.2f}%" if v < 0.00995 else f"{100 * v:.1f}%"
+
+
+@picture
+def everypair(folder: Path) -> None:
+    """All 153 pairs as a staircase of cells. First the Shapley value colours nearly all of them, then the weakest coalition takes most of the colour away."""
+    lines, test = read("graph_lines"), read("graph_shapley").set_index(["from", "to"])
+    names, cell, x0, y0 = list(FEATURE), 21.4, 164, 14
+    first, last, relevant, stand = "", "", 0, 0
+    for r in lines.itertuples():
+        a, b = sorted((names.index(r.first), names.index(r.second)))
+        some = min(test.loc[(r.first, r.second)].p_holm, test.loc[(r.second, r.first)].p_holm) < 0.05
+        relevant, stand = relevant + some, stand + bool(r.line)
+        x, y = x0 + a * cell, y0 + (b - 1) * cell
+        first += shown(0.16 * b, f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell - 2.4:.1f}" height="{cell - 2.4:.1f}" fill="{"#aab4f2" if some else "#fff"}" fill-opacity="{0.95 if some else 0.6}"/>')
+        if r.line:
+            last += shown(5 + 0.16 * b, f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell - 2.4:.1f}" height="{cell - 2.4:.1f}" fill="{R if "violence" in (r.first, r.second) else K}"/>')
+    s = "".join(t(x0 - 9, y0 + (k - 1) * cell + 14.5, n, END + (' class="strong"' if names[k] == "violence" else "")) for k, n in enumerate(FEATURE.values()) if k)
+    s += "".join(f'<text transform="translate({x0 + k * cell + 5:.1f} {y0 + (k - 1) * cell + 11 if k else y0 - 4:.1f}) rotate(-38)" font-size="12">{n}</text>' for k, n in enumerate(FEATURE.values()) if k < 0)
+    right = 552
+    s += first + last + shown(3.2, t(right, 40, f"{relevant}", f'{END} class="big"') + t(right, 62, "pairs are connected", END) + t(right, 80, "somehow", END))
+    s += shown(8.2, t(right, 124, f"{stand}", f'{END} class="big"') + t(right, 146, "keep a line in every", END) + t(right, 164, "coalition", END))
+    save(
+        folder, "everypair", f"All {len(lines)} pairs of the eighteen features",
+        f"A staircase of {len(lines)} cells, one for each pair of features. {relevant} of them have a relevant Shapley value. {stand} are still related in every coalition of the others, and these are the lines of the graph. The lines of the violence are red.",
+        s, 396,
+    )  # fmt: skip
+
+
+@picture
+def relevance(folder: Path) -> None:
+    """On the left what a useless feature reaches by chance, on the right the features of a life against their critical values."""
+    u, v = read("graph_useless").query("n == 3000"), read("graph_shapley").query("to == 'violence'").sort_values("phi", ascending=False)
+    lines = read("graph_lines")
+    kept = {r.first if r.second == "violence" else r.second for r in lines.itertuples() if r.line and "violence" in (r.first, r.second)}
+    height, edge = np.histogram(u.phi_n, np.linspace(0, 5, 34))
+    X, top = lambda n: 4 + n * 35, height.max()
+    s, base = t(0, 20, "A feature without meaning", BOLD), 318
+    for k, h in enumerate(height):
+        s += bar(X(edge[k]), base - 262 * h / top, X(edge[1]) - X(0) - 1.4, 262 * h / top, "#aab4f2", 0.06 * k, "rise-up")
+    c = u.threshold_n.mean()
+    s += line(0, base, 178, base, K, 1.6) + shown(2.6, line(X(c), 78, X(c), base, R, 2.6) + t(X(c) + 8, 92, "critical", f'fill="{REDDISH}" font-weight="700"') + t(X(c) + 8, 110, "value", f'fill="{REDDISH}" font-weight="700"'))
+    s += t(0, base + 24, "sample size times") + t(0, base + 42, "Shapley value") + shown(3.2, t(X(c) + 8, 134, f"{100 * (u.phi_n > u.threshold_n).mean():.0f} in 100") + t(X(c) + 8, 152, "beyond it"))
+    x0, x1, step = 352, 552, 18.4
+    Y, Z = lambda k: 46 + k * step, lambda q: x0 + (np.log10(q) + 4.1) / 3.0 * (x1 - x0)
+    s += t(552, 20, "What explains the violence", END + ' font-weight="700"')
+    for tick, name in ((1e-4, "0.01%"), (1e-3, "0.1%"), (1e-2, "1%")):
+        s += line(Z(tick), 32, Z(tick), 344, K, 1, 'stroke-opacity=".16"') + t(Z(tick), 362, name, MID)
+    for k, r in enumerate(v.itertuples()):
+        own = r[v.columns.get_loc("from") + 1]
+        s += t(x0 - 10, Y(k) + 5, FEATURE[own], END + (' class="strong"' if own in kept else ""))
+        s += shown(4 + 0.18 * k, line(Z(r.threshold), Y(k), Z(r.phi), Y(k), K, 1.2, 'stroke-opacity=".4"') + line(Z(r.threshold), Y(k) - 6, Z(r.threshold), Y(k) + 6, R, 2.6) + dot(Z(r.phi), Y(k), 6, B if own in kept else "#fff", f'stroke="{B}" stroke-width="2"'))
+    s += t(552, 384, "red line, the critical value", END)
+    save(
+        folder, "relevance", "The Shapley value and its critical value",
+        f"On the left the Shapley values of a feature without meaning in {len(u):,} samples, of which {100 * (u.phi_n > u.threshold_n).mean():.0f} in 100 lie beyond the critical value. On the right the Shapley values of seventeen features for the violence. "
+        f"{(v.p_holm < 0.05).sum()} are relevant, the largest being {', '.join(FEATURE[k].lower() for k in v['from'][:3])}. Filled dots keep a line in the graph.",
+        s, 394,
+    )  # fmt: skip
+
+
+@picture
+def everycoalition(folder: Path) -> None:
+    """The lattice of three pairs. The Shapley value is its average, and its left end decides about the line."""
+    c, lines, value = read("graph_coalitions"), read("graph_lines").set_index(["first", "second"]), read("graph_shapley").set_index(["from", "to"])
+    s, X = "", lambda g: 10 + (np.log10(max(g, 1e-7)) + 7) / 6 * 540
+    pairs = [("childhood", "violence", "Violence in her childhood home"), ("schooling", "violence", "Her schooling"), ("wealth", "violence", "The wealth of the household")]
+    for k, (a, b, name) in enumerate(pairs):
+        d, stands, base, start = c[(c["from"] == a) & (c.to == b)], bool(lines.loc[(a, b)].line), 116 + 124 * k, 2.6 * k
+        top, colour = d.coalitions.max(), B if stands else OCHRE
+        s += t(10, base - 84, name, BOLD) + line(6, base, 554, base, K, 1.4)
+        s += "".join(bar(X(r.gain_from), base - 74 * r.coalitions / top, max(X(r.gain_to) - X(r.gain_from) - 0.8, 1), 74 * r.coalitions / top, colour, start + 0.012 * m, "rise-up") for m, r in enumerate(d.itertuples()))
+        phi, least = value.loc[(a, b)].phi, d.gain_from.min()
+        s += shown(start + 1.2, line(X(phi), base - 78, X(phi), base + 5, K, 2.2, 'stroke-dasharray="5 4"') + t(X(phi) + (7 if phi < 0.02 else -7), base - 68, percent(phi), ("" if phi < 0.02 else END) + ' font-weight="700"'))
+        s += shown(start + 1.7, dot(X(least), base, 7, R, 'stroke="#fff" stroke-width="2"') + t(554, base - 84, "the line stands" if stands else "the line falls", f'{END} class="strong" fill="{"#414ebb" if stands else REDDISH}"'))
+    s += "".join(t(X(g), 392, n, MID if g > 1e-7 else "") for g, n in ((1e-7, "0"), (1e-5, "0.001%"), (1e-4, "0.01%"), (1e-3, "0.1%"), (1e-2, "1%")))
+    says = "; ".join(f"{n}, Shapley value {percent(value.loc[(a, b)].phi)}, {'the line stands' if lines.loc[(a, b)].line else 'the line falls'}" for a, b, n in pairs).replace(";", ".")
+    save(
+        folder, "everycoalition", "What each of 65,536 coalitions gains",
+        f"Three heaps, each of 65,536 gains in the explained variance of the violence, on a logarithmic scale. A dashed line marks the average, which is the Shapley value, and a red dot the weakest coalition. {says}",
+        s, 398,
+    )  # fmt: skip
+
+
+@picture
+def whichway(folder: Path) -> None:
+    """Two sources of a direction, the order of a life and a collider, and how often the survey finds the order when nobody tells it."""
+    blind = read("graph_blind_order")
+    tip = lambda x, y, dx, dy, c: f'<path d="M{x:.1f} {y:.1f}L{x - 11 * dx - 5 * dy:.1f} {y - 11 * dy + 5 * dx:.1f}L{x - 11 * dx + 5 * dy:.1f} {y - 11 * dy - 5 * dx:.1f}Z" fill="{c}"/>'
+    box = lambda x, y, n, w, c="#fff", ink=K: f'<rect x="{x - w / 2:.1f}" y="{y - 17}" width="{w}" height="34" fill="{c}"/>' + t(x, y + 5.5, n, f'{MID} font-weight="700" fill="{ink}"')
+    s = t(0, 20, "The order of a life", BOLD)
+    stages = [("Childhood", 48), ("Schooling", 152), ("Marriage", 256), ("The home", 358), ("Within a", 464)]
+    s += line(6, 74, 548, 74, K, 1.6, 'stroke-opacity=".35"') + tip(552, 74, 1, 0, SOFT)
+    for k, (n, x) in enumerate(stages):
+        s += shown(0.7 * k, dot(x, 74, 8, R if k == 4 else B) + t(x, 106, n, MID) + (t(x, 124, "marriage", MID) if k == 4 else t(x, 124, "of the pair", MID) if k == 3 else ""))
+    s += t(0, 172, "A collider", BOLD) + box(84, 208, "one feature", 128) + box(84, 288, "another one", 128) + box(262, 248, "their result", 128, SUN)
+    s += drawn([(150, 214), (194, 238)], K, 2.6, 4.2) + shown(4.9, tip(197, 240, 0.878, 0.479, K)) + drawn([(150, 282), (194, 258)], K, 2.6, 4.2) + shown(4.9, tip(197, 256, 0.878, -0.479, K))
+    s += shown(5.6, t(352, 214, "The two are unrelated,") + t(352, 234, "and become related") + t(352, 254, "once their result is") + t(352, 274, "held fixed."))
+    n, right = len(blind), int(blind.right.sum())
+    s += t(0, 338, f"Without the order, {right} of {n} arrows point the right way", BOLD)
+    s += "".join(shown(6.6 + 0.05 * k, dot(8 + k * min(15, 545 / n), 364, min(5.6, 265 / n - 1), B if k < right else "#fff", f'stroke="{B if k < right else GREY}" stroke-width="1.6"')) for k in range(n))
+    save(
+        folder, "whichway", "Where a direction comes from",
+        f"Above, five parts of a life in their order, from childhood to the marriage. Below, a collider, two unrelated features that both point to their common result. When the order is not given, {right} of {n} arrows between two parts of life point the right way.",
+        s, 382,
+    )  # fmt: skip
+
+
+@picture
+def knowngraphs(folder: Path) -> None:
+    """Graphs whose truth is known. How often a false line appears, and how many true lines are found."""
+    g = read("graph_known")
+    look, s = {"Shapley graph": B, "PC, 5%": R, "PC, 1%": OCHRE}, ""
+    rows = [("Straight relations", False), ("Curved relations", True)]
+    for side, (col, title) in enumerate([("false_line", "Graphs with a false line"), ("recall", "True lines found")]):
+        x0 = 66 + side * 286
+        s += t(x0 - 6, 20, title, BOLD)
+        for r, (name, curved) in enumerate(rows):
+            base = 172 + r * 164
+            Y = lambda v, base=base: base - 112 * v
+            s += "".join(line(x0 - 6, Y(v), x0 + 196, Y(v), K, 1, f'stroke-opacity="{0.6 if v == 0 else 0.16}"') + t(x0 - 14, Y(v) + 5, f"{100 * v:.0f}%", END) for v in (0, 0.5, 1))
+            s += t(x0 + 196, base - 122, name, END)
+            for m, (method, colour) in enumerate(look.items()):
+                v = g[(g.method == method) & (g.curved == curved)].sort_values("n")[col].to_numpy()
+                points = [(x0 + 12 + 86 * k, Y(q)) for k, q in enumerate(v)]
+                s += drawn(points, colour, 3.4 if m == 0 else 2.4, 1.2 * (2 - m) + 0.5 * side) + shown(1.2 * (2 - m) + 0.9 + 0.5 * side, "".join(dot(*q, 5.6 if m == 0 else 4.6, colour) for q in points))
+    s += "".join(t(66 + side * 286 + 12 + 86 * k, 356, n, MID) for side in (0, 1) for k, n in enumerate(("500", "2,000", "8,000"))) + t(280, 378, "people in the sample", MID)
+    s += "".join(dot(x, 401, 6, c) + t(x + 12, 406, n) for x, c, n in ((66, B, "Shapley graph"), (222, R, "PC algorithm, 5%"), (396, OCHRE, "PC algorithm, 1%")))
+    ours, pc = g[g.method == "Shapley graph"], g[g.method == "PC, 5%"]
+    save(
+        folder, "knowngraphs", f"{int(ours.graphs.sum()):,} graphs whose truth is known",
+        f"Four small charts for samples of 500, 2,000 and 8,000 people. The Shapley graph has a false line in {100 * ours.false_line.min():.1f} to {100 * ours.false_line.max():.1f} of 100 graphs, the PC algorithm at the same level in {100 * pc.false_line.min():.0f} to {100 * pc.false_line.max():.0f}. "
+        f"With curved relations it finds {100 * ours[ours.curved].recall.min():.0f} to {100 * ours[ours.curved].recall.max():.0f} percent of the true lines, the PC algorithm {100 * pc[pc.curved].recall.min():.0f} to {100 * pc[pc.curved].recall.max():.0f}.",
+        s, 414,
+    )  # fmt: skip
+
+
+@picture
+def causesofit(folder: Path) -> None:
+    """The neighbourhood of the violence, with the direct effect on each arrow, its Shapley share and how often it comes back."""
+    arrows, lines = read("graph_arrows"), read("graph_lines").set_index(["first", "second"])
+    into, out = arrows[arrows.to == "violence"].set_index("from").sort_values("share", ascending=False), arrows[arrows["from"] == "violence"].set_index("to")
+    words = {"childhood": "Violence in childhood", "drinking": "His drinking, each step", "age": "Her age, each year", "marriage": "Age at marriage, each year"}
+    box = lambda x, y, w, h, fill: f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" fill="{fill}"/>'
+    s, left, right, middle = "", 342, 458, 178
+
+    def arrow(x0, y0, x1, y1, color, w, i):
+        far = np.hypot(x1 - x0, y1 - y0)
+        c, d, head = (x1 - x0) / far, (y1 - y0) / far, 8 + 1.3 * w
+        tip = f'<path d="M{x1:.1f} {y1:.1f}L{x1 - head * c - 0.55 * head * d:.1f} {y1 - head * d + 0.55 * head * c:.1f}L{x1 - head * c + 0.55 * head * d:.1f} {y1 - head * d - 0.55 * head * c:.1f}Z" fill="{color}"/>'
+        return drawn([(x0, y0), (x1 - 0.8 * head * c, y1 - 0.8 * head * d)], color, round(w, 1), i) + shown(1.2 * i + 1.4, tip)
+
+    for k, (name, r) in enumerate(into.iterrows()):
+        y, i = 42 + 92 * k, 0.9 * k
+        s += box(0, y - 29, 206, 58, "#fff") + t(12, y - 5, words[name], 'font-weight="700"')
+        s += t(12, y + 17, f"{signed(100 * r.effect, 0 if abs(r.effect) > 0.02 else 1)} points, share {100 * r.share:.1f}%")
+        s += arrow(209, y, left - 3, middle - 18 + 12 * k, B, 1.6 + 26 * np.sqrt(r.share), i)
+    e = out.loc["infection"]
+    s += box(left, middle - 32, right - left, 64, R) + t((left + right) / 2, middle + 6, "Violence", f'{MID} font-weight="700" fill="#fff"')
+    s += box(416, 13, 144, 58, "#fff") + t(488, 37, "Infection", f'{MID} font-weight="700"') + t(488, 59, f"{signed(100 * e.effect)} points", MID)
+    s += arrow(426, middle - 35, 470, 75, R, 1.6 + 26 * np.sqrt(e.share), 4.6)
+    for k, label in enumerate(("His control", "Her view of beating", "Her say in decisions")):
+        y = 262 + 34 * k
+        s += shown(7.4 + 0.5 * k, f'<path d="M362 {middle + 35 if k == 0 else y - 39}V{y - 5}H392" stroke="{R}" stroke-width="2.2" stroke-dasharray="6 5" fill="none"/>' + t(400, y, label))
+    s += shown(9, t(400, 366, "without a direction", 'fill-opacity=".75"'))
+    again = lines.in_halves
+    save(
+        folder, "causesofit", "What leads to the violence, and what it leads to",
+        "Four arrows lead to the violence. " + ". ".join(f"{words[k]} {signed(100 * r.effect)} points with a Shapley share of {100 * r.share:.1f} percent" for k, r in into.iterrows())
+        + f". One arrow leads from the violence to infections, {signed(100 * e.effect)} points. His control, her view of beating and her say in decisions are joined without a direction. The arrow from her age at marriage returns in {100 * again[('marriage', 'violence')]:.0f} of 100 random halves of the villages.",
+        s, 384,
+    )  # fmt: skip
+
+
 @picture
 def ledger(folder: Path) -> None:
     """The same eight circumstances for two outcomes, as two waterfalls."""

@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,enumitem,graphicx}
+\usepackage[hidelinks,pdfauthor={Pragyan Nandan Pandey},pdftitle={A Causal Graph from Shapley Values}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{assumption}{Assumption}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb{E}}\newcommand{\ind}{\perp\!\!\!\perp}\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\Var}{Var}\DeclareMathOperator{\Pa}{Pa}
+\graphicspath{{../reports/figures/}}
+\title{A Causal Graph from Shapley Values\\[4pt]\large A relevance threshold in closed form, a combinatorial placebo test\\ for every line, and the ledger of one effect}
+\author{Pragyan Nandan Pandey\\ \small Indian Institute of Technology Roorkee}
+\date{Working paper, December 2026. Not peer reviewed.}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+The Shapley value says how much one feature contributes to the prediction of another. I use it to arrange the features of a data set in a causal graph, and I ask what has to be proven before a contribution may be read as a line. Every feature takes its turn as the one to be explained while all the others are the players, so that each pair of features has one marginal gain in every coalition of the rest. Two numbers are read from this lattice of gains. Their average is the Shapley value, and it is zero exactly when no coalition gains anything, since gains of explained variance cannot cancel. I derive the law of the Shapley value of a useless feature, a weighted sum of chi-squared variables whose weights are eigenvalues of a small matrix, and with it a critical value in closed form, where the usual ratio of estimate and standard error has no power at all. Their minimum decides whether a line is drawn. A pair is joined only if it stays related in every coalition, and the chance of one or more false lines in the whole graph is then bounded without assuming faithfulness and without a correction for the number of coalitions. The graph finally names the controls that an effect needs, and a second Shapley value, over Double Machine Learning estimates, keeps the ledger of what each group of controls does to that effect. On 1,200 invented graphs a false line appears in at most 3.5 of 100 graphs in every setting, where 5 are allowed, whereas the PC algorithm at the same level has one in 20 to 75 of 100. The application is the violence of husbands and the health of 54,820 women in India.
+\end{abstract}
+
+\section{The game and its lattice}\label{sec:game}
+Let $X=(X_1,\dots,X_p)$ be the features of a person, with finite variances. For the feature $j$ that has to be explained, the players are $N_j=\{1,\dots,p\}\setminus j$, and the worth of a coalition $S\subseteq N_j$ is the share of the variance of $X_j$ that it explains,
+\begin{equation}\label{eq:game}
+v_j(S)=1-\frac{\E\big[(X_j-\mu_j^S)^2\big]}{\Var(X_j)},\qquad \mu_j^S=\E[X_j\mid X_S].
+\end{equation}
+The marginal gain of player $i$ in a coalition $S\subseteq N_j\setminus i$, and its Shapley value, are
+\begin{equation}\label{eq:phi}
+\Delta_{ij}(S)=v_j(S\cup i)-v_j(S),\qquad \varphi(i\to j)=\sum_{S\subseteq N_j\setminus i}w_S\,\Delta_{ij}(S),\qquad w_S=\frac{|S|!\,(p-2-|S|)!}{(p-1)!}.
+\end{equation}
+The weights $w_S$ are positive and add up to one, and $\sum_i\varphi(i\to j)=v_j(N_j)$. A background that everybody shares, such as the place where a person lives, may stand in every conditioning set, and nothing below changes. I call the $2^{p-2}$ gains of a pair its \emph{lattice}. The whole method consists of two questions to this lattice, namely how large its average is and how large its smallest value is.
+
+\begin{theorem}[Equivalence]\label{thm:equiv}
+The following statements are equivalent.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\varphi(i\to j)=0$.
+\item $\Delta_{ij}(S)=0$ in every coalition $S\subseteq N_j\setminus i$.
+\item $\E[X_j\mid X_S,X_i]=\E[X_j\mid X_S]$ almost surely, for every $S\subseteq N_j\setminus i$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\mu_j^S$ is the projection of $\mu_j^{S\cup i}$ on the functions of $X_S$, so Pythagoras gives $\Delta_{ij}(S)=\E[(\mu_j^{S\cup i}-\mu_j^S)^2]/\Var(X_j)\ge0$. This is zero if and only if the two conditional means agree, hence (b) and (c) are the same. A weighted sum of nonnegative terms with positive weights is zero only if each term is zero, hence (a) and (b) are the same.
+\end{proof}
+So one number, the Shapley value, stands for a test of $2^{p-2}$ statements. This is the theorem I had claimed in my first draft for the pushes of a causal effect, where it is false, because pushes have signs and can cancel (Section~\ref{sec:ledger}). For explained variance it is true.
+
+\section{What the average and the minimum say about a graph}
+\begin{assumption}\label{ass:graph}
+The law of $X$ is Markov with respect to a directed acyclic graph $G$ on the features. No hidden feature moves two of them.
+\end{assumption}
+\begin{assumption}[Faithfulness in the mean]\label{ass:faithful}
+If $S$ does not d-separate $i$ and $j$ in $G$, then $\E[X_j\mid X_S,X_i]\ne\E[X_j\mid X_S]$ with positive probability.
+\end{assumption}
+\begin{theorem}[Two readings of the lattice]\label{thm:read}
+Under Assumptions~\ref{ass:graph} and~\ref{ass:faithful}
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\varphi(i\to j)>0$ if and only if a path of any kind joins $i$ and $j$ in $G$,
+\item $\min_S\Delta_{ij}(S)>0$ if and only if $i$ and $j$ are neighbours in $G$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Without a path every $S$ separates the two, so all gains are zero. If there is a path, let $S$ be the set of its colliders. A feature stands on a path once, so none of the non-colliders is in $S$, the path is open given $S$, and Assumption~\ref{ass:faithful} gives $\Delta_{ij}(S)>0$. (b) No set separates neighbours, so all gains are positive, and there are finitely many. If $i$ and $j$ are no neighbours, one of them, say $j$, is no ancestor of the other, and $S=\Pa(j)$ separates them, so $\Delta_{ij}(\Pa(j))=0$.
+\end{proof}
+Ma and Tourani (2020) have shown that the gains are positive in every coalition exactly for neighbours, and that a feature without a path to the target has the value zero. What the theorem adds is the converse in (a), and with it a plain warning. A large Shapley value tells that two features are connected somehow, and it is no evidence for a line. In the chain $X_1\to X_2\to X_3$ the value $\varphi(1\to3)$ is positive, although nothing passes from the first to the third once the second is known. The Shapley value is therefore the first step and the minimum is the second.
+
+\section{The Shapley value as a statistical test}\label{sec:test}
+In a sample, conditional means are estimated by least squares on blocks of columns. Feature $k$ enters a conditioning set with its block $b_k(X_k)\in\R^{q_k}$, for example a natural spline, and $\mu_j^S$ is the projection of $X_j$ on the constant and the blocks of $S$. Theorem~\ref{thm:equiv} holds for these projections word for word. How large does the estimate $\hat\varphi$ become for a feature that means nothing?
+
+\begin{theorem}[The law of a useless feature]\label{thm:null}
+Let $X_i^\pi$ be a copy of $X_i$ that is independent of all other features, as it arises when its rows are shuffled, with a block of $q$ columns, and let fourth moments exist. Let $r_S=X_j-\mu_j^S$ and $K_{ST}=\E[r_Sr_T]/\Var(X_j)$ for $S,T\subseteq N_j\setminus i$, and $W=\mathrm{diag}(w_S)$. Then
+\[
+n\,\hat\varphi(i^\pi\to j)\ \xrightarrow{d}\ \sum_{c=1}^{q}\sum_k\lambda_k\,\chi^2_{kc},\qquad \lambda_k\ \text{the eigenvalues of}\ W^{1/2}KW^{1/2},
+\]
+with independent $\chi^2$ variables of one degree of freedom, and $\sum_k\lambda_k=\sum_Sw_S\,(1-v_j(S))$.
+\end{theorem}
+\begin{proof}
+Take the block to have mean zero and covariance $I_q$, which changes no projection. With $\hat B_S$ the block after the columns of $S$ are taken out in the sample, the estimated gain is the squared length of the projection of $\hat r_S$ on $\hat B_S$, divided by $n\widehat{\Var}(X_j)$. The block is independent of $X_S$, so its regression on $X_S$ has coefficients of order $n^{-1/2}$. Hence $n^{-1}\hat B_S^\top\hat B_S\to I_q$ and $n^{-1/2}\hat B_S^\top\hat r_S=G_S+o_P(1)$ with $G_S=n^{-1/2}\sum_mb(X^\pi_{im})\,r_{S,m}$, for all of the finitely many $S$ together. The summands of $(G_S)_S$ are independent with mean zero, and by independence of block and residuals their covariance is $\E[b_cb_d]\,\E[r_Sr_T]=\delta_{cd}\,K_{ST}\Var(X_j)$. The central limit theorem gives $n\hat\varphi=\sum_c\sum_Sw_SG_{S,c}^2/\Var(X_j)+o_P(1)$, which is a sum of $q$ independent quadratic forms with the matrix $W^{1/2}KW^{1/2}$. Its trace is $\sum_Sw_S\E[r_S^2]/\Var(X_j)$.
+\end{proof}
+\begin{corollary}[The Shapley relevance threshold]\label{cor:threshold}
+Let $c_\alpha(i,j)$ be the $(1-\alpha)$ quantile of the limit in Theorem~\ref{thm:null}, divided by $n$. The rule $\hat\varphi(i\to j)>c_\alpha(i,j)$ calls a shuffled feature relevant with a probability that tends to $\alpha$, and a feature with $\varphi(i\to j)>0$ with a probability that tends to one.
+\end{corollary}
+The matrix $K$ needs one regression for each coalition and no shuffling at all. Its eigenvalues have to be found once for each pair, and the tail of the weighted sum follows from four matched moments (Liu, Tang and Zhang 2009). For people who come in groups, such as neighbours of one village, the weights are multiplied by the design effect of the products of residuals.
+
+\begin{remark}[Why the usual rule fails]
+At $\varphi=0$ the influence function of $\hat\varphi$ is zero as well, so $\sqrt n\,\hat\varphi\to0$ and the ratio of the estimate and its standard error is not normal. Williamson and Feng (2020) meet this difficulty for the importance of a predictor, and Gnasso (2026) notes it for conditional Shapley values. In my simulations the rule $|\hat\varphi|/\hat\sigma>1.96$ calls a useless feature relevant in at most 1 of 2,000 samples where 100 are intended, which means that it is blind close to zero. The closed form gives 111 and 97.
+\end{remark}
+\begin{remark}[Features with a family of their own]
+If $X_i$ is related to other features but not connected with $j$, the matrix $K$ is multiplied entry by entry with the correlation matrix of the normalised residuals of $X_i$, here for $q=1$. The trace stays the same, and by Bapat and Sunder (1985) the new eigenvalues are majorised by the old ones, so the variance of the limit can only become smaller. The shuffled feature is the harder case, and in the simulations such strangers are called relevant in 4.2 of 100 samples.
+\end{remark}
+
+\section{The combinatorial placebo test for a line}\label{sec:line}
+For the second question every coalition is asked whether a gain is left in it. Let $\hat B_{i,S}$ be the block of $i$ and $\hat r_{j,S}$ the feature $j$ after the coalition $S$ has been taken out of both. In a sample the gain is $\hat\Delta_{ij}(S)=\hat u_S^\top\big(\hat B_{i,S}^\top\hat B_{i,S}\big)^{-1}\hat u_S/(n\widehat{\Var}(X_j))$ with $\hat u_S=\hat B_{i,S}^\top\hat r_{j,S}$, so that it vanishes if and only if $\hat u_S$ does. I test $\hat u_S$ with errors that respect the villages $g$,
+\begin{equation}\label{eq:z}
+T^2_{ij}(S)=m\,\bar u_S^\top\hat\Omega_S^{-1}\bar u_S,\qquad u_{g,S}=\sum_{k\in g}\hat B_{i,S,k}\,\hat r_{j,S,k},\qquad \hat\Omega_S=\widehat{\mathrm{Cov}}(u_{g,S}),
+\end{equation}
+which is compared with the law of Hotelling for $m$ villages and $q_i$ columns. For a block of one column this is the orthogonal score of Double Machine Learning with the effect set to zero (Chernozhukov et al.\ 2018), and Shah and Peters (2020) study it as a test of conditional independence. With more columns it also sees relations that bend. Since $i$ may help to explain $j$ and $j$ may help to explain $i$, the $p$ value of a coalition is $p_{ij}(S)=\min\{1,2\min(p_{i\to j}(S),p_{j\to i}(S))\}$, or the single one if neither block bends. The coalition with the weakest relation decides,
+\begin{equation}\label{eq:max}
+p_{ij}=\max_S\,p_{ij}(S).
+\end{equation}
+\begin{theorem}[False lines]\label{thm:lines}
+Let Assumption~\ref{ass:graph} hold, and let $p_{ij}(S)$ be asymptotically valid whenever $X_i\ind X_j\mid X_S$, that is $\limsup_nP(p_{ij}(S)\le a)\le a$. If $i$ and $j$ are no neighbours in $G$, then $\limsup_n P(p_{ij}\le a)\le a$ for every $a$. If a line is drawn for every pair whose $p_{ij}$ is rejected by the procedure of Holm (1979) over all $p(p-1)/2$ pairs, then the probability of one or more false lines in the graph is at most $\alpha$ in the limit. Neither faithfulness nor a correction for the number of coalitions is needed.
+\end{theorem}
+\begin{proof}
+Two features that are no neighbours are d-separated by the set $S^*$ in the proof of Theorem~\ref{thm:read}, so $X_i\ind X_j\mid X_{S^*}$ by the Markov property. The maximum over all $S$ is at least the $p$ value of $S^*$, hence $P(p_{ij}\le a)\le P(p_{ij}(S^*)\le a)$, whose limit is at most $a$. This is the argument of an intersection-union test (Berger 1982). Holm's procedure holds the error for the whole family under any dependence between the pairs.
+\end{proof}
+The price is power. A true line is lost if one single coalition hides it, and among the sixteen others of the application there are 65,536 coalitions that could. In the other direction, if every coalition leaves a gain between neighbours, all $T^2_{ij}(S)$ grow with the number of villages and all true lines are found in the end.
+
+\begin{remark}[Computation]
+All $2^p$ coalitions are worked out exactly. The covariance of the columns is halved feature by feature, one half without the feature and the other with its part swept out, so that 262,144 coalitions of 18 features take five seconds. The gains of a pair are therefore known in every coalition. They are brought to a common scale (Wilson and Hilferty 1931), and the sixteen weakest coalitions are tested with equation \eqref{eq:z}. A larger $p$ value could in principle hide behind them, although it would need a coalition with a larger gain. A line that survives is examined once more with boosted trees, learned on other villages, and the larger of the two $p$ values counts. This can only make the test stricter.
+\end{remark}
+
+\section{From lines to arrows}
+Three sources give a direction, in this order. A feature that belongs to an earlier part of a life points to a later one, for example schooling to marriage. If the coalition that separates $i$ and $j$ does not contain a common neighbour $k$, both point to $k$, which is a collider (Verma and Pearl 1990). The rules of Meek (1995) complete what follows from these. An arrow that would close a circle is not drawn. Theorem~\ref{thm:lines} is a statement about lines, and there is none of this kind about directions. In the application the colliders can be examined, because the order of a life is known for most pairs, and they do not pass this examination (Section~\ref{sec:evidence}). There the arrows come from the order of a life alone, and a line between two features of the same part of life stays open.
+
+Each feature then receives its account. Its causes $P=\Pa(j)$ share out what they explain together, by the same Shapley value with $P$ as the only players, and this share stands on the arrow. It has a standard error, because a cause is not useless. With $\psi_S=\big((1-v_j(S))X_j^2-r_S^2\big)/\Var(X_j)$ for a centred $X_j$ and $a_i$ the vector of Shapley weights of player $i$,
+\begin{equation}
+\sqrt n\,\big(\hat\varphi^P_i-\varphi^P_i\big)\xrightarrow{d}\mathcal N\Big(0,\ \E\Big[\Big(\sum_{S\subseteq P}a_{iS}\,\psi_S\Big)^2\Big]\Big).
+\end{equation}
+
+\section{From the graph to the ledger of an effect}\label{sec:ledger}
+The graph also answers which features an effect needs as controls. For a treatment $D$ and an outcome $Y$ write $\tilde D_S=D-\E[D\mid X_S]$, $\tilde Y_S=Y-\E[Y\mid X_S]$ and
+\begin{equation}\label{eq:tau}
+\tau_S=\E[\tilde Y_S\tilde D_S]\,/\,\E[\tilde D_S^2],
+\end{equation}
+which is the partially linear model of Robinson (1988) and the nonparametric form of the theorem of Frisch, Waugh and Lovell.
+\begin{proposition}[The graph names the controls]\label{prop:controls}
+Under Assumption~\ref{ass:graph}, every set $S$ that contains $\Pa(D)$ and no descendant of $D$ closes all back-door paths from $D$ to $Y$. If moreover $Y=\theta D+g(X_S)+\varepsilon$ with $\E[\varepsilon\mid D,X_S]=0$, then $\tau_S=\theta$.
+\end{proposition}
+\begin{proof}
+A back-door path begins with an arrow from a parent of $D$ into $D$. That parent is no collider on the path, and it lies in $S$, so the path is closed whatever else is in $S$ (Pearl 2009). The second part is \eqref{eq:tau} with $\tilde Y_S=\theta\tilde D_S+\varepsilon$.
+\end{proof}
+Between the raw slope $\tau_\varnothing$ and the adjusted $\tau_N$ stands a second game. Its players are groups of controls and its worth is $\tau_S$ itself. The Shapley values $\phi_i=\sum_Sw_S(\tau_{S\cup i}-\tau_S)$ add up to $\tau_N-\tau_\varnothing$, so they form a ledger of the effect, in which each group of controls has one row.
+
+\begin{theorem}[Joint inference for the ledger]\label{thm:joint}
+Let the number of groups be fixed, and for every $S$ let $\E[\tilde D_S^2]\ge c>0$, let moments of an order above four exist, and let the learners of the two conditional means be cross-fitted and consistent with $\|\hat m_S-m_S\|\,(\|\hat m_S-m_S\|+\|\hat\ell_S-\ell_S\|)=o_P(n^{-1/2})$. With $\psi_S=(\tilde Y_S-\tau_S\tilde D_S)\tilde D_S/\E[\tilde D_S^2]$, jointly over all coalitions, $\sqrt n(\hat\tau_S-\tau_S)_S\to\mathcal N(0,\Sigma)$ with $\Sigma_{ST}=\E[\psi_S\psi_T]$, and $\sqrt n(\hat\phi_i-\phi_i)\to\mathcal N(0,a_i^\top\Sigma a_i)$.
+\end{theorem}
+\begin{proof}
+The score is Neyman orthogonal, so Chernozhukov et al.\ (2018) give $\sqrt n(\hat\tau_S-\tau_S)=n^{-1/2}\sum_m\psi_S(W_m)+o_P(1)$ for each of the finitely many $S$. The central limit theorem applies to the stacked vector, and $\hat\phi$ is linear in it.
+\end{proof}
+The estimates of two coalitions come from the same people, so $\Sigma$ is not diagonal. Taking them for independent makes the interval of a useless group about twenty times too wide.
+
+\begin{theorem}[Shapley value and placebo test in the ledger]\label{thm:ledger}
+Let $\delta_i(S)=\tau_{S\cup i}-\tau_S$, $Z_{i,S}=\hat\delta_i(S)/\hat\sigma_{i,S}$ and $Z_{\phi_i}=\hat\phi_i/\hat\sigma_{\phi_i}$ with all errors from the same $\hat\Sigma$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\delta_i(S)=0$ for all $S$, then $\phi_i=0$. The converse holds when no two steps have opposite signs, and is false in general.
+\item In every sample $\displaystyle\max_S|Z_{i,S}|\ge|Z_{\phi_i}|/\kappa_i$ with $\displaystyle\kappa_i=\sum_Sw_S\hat\sigma_{i,S}\big/\hat\sigma_{\phi_i}\ge1$.
+\item Let $c_\alpha$ be the $(1-\alpha)$ quantile of $\max_S|G_S|$ for $G\sim\mathcal N(0,R_i)$, with $R_i$ the correlation of the steps. The test $\max_S|Z_{i,S}|>c_\alpha$ has asymptotic level $\alpha$ when all steps are zero with positive variances, and it is consistent whenever one step is not zero. The test based on $Z_{\phi_i}$ is consistent if and only if $\phi_i\ne0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) A weighted sum of zeros is zero, and with equal signs a sum with positive weights vanishes only if each term does. Example~\ref{ex:cancel} shows the general case. (b) $|\hat\phi_i|\le\sum_Sw_S\hat\sigma_{i,S}|Z_{i,S}|\le\max_S|Z_{i,S}|\sum_Sw_S\hat\sigma_{i,S}$, and the standard deviation of a sum is at most the sum of the standard deviations. (c) The steps are linear in $\hat\tau$, so Theorem~\ref{thm:joint} and the continuous mapping theorem give the level. If a step is not zero its ratio grows with $\sqrt n$ while $c_\alpha$ stays bounded, and the same holds for $Z_{\phi_i}$ if $\phi_i\ne0$.
+\end{proof}
+\begin{example}[Pushes that cancel]\label{ex:cancel}
+Let $U$ and the errors be independent standard normal, $M=0.9\,U+e_1$, $D=U-0.8M+e_2$ and $Y=0.8\,U+kM+0.3D+e_3$. For $k\approx-0.191$ the values are $\tau_\varnothing=0.491$, $\tau_{U}=0.393$, $\tau_{M}=0.585$ and $\tau_{UM}=0.3$. $M$ moves the estimate up by $0.093$ without $U$ and down by $0.093$ with it. Its Shapley value is zero although it is needed. In 400 samples of 2,000 people the test of (c) rejected each time.
+\end{example}
+The two games show the same idea under two different conditions. Where the worth can only grow, one Shapley value replaces the test over all coalitions. Where it can move in both directions, the test over all coalitions has to stand next to it.
+
+\begin{theorem}[What a ledger cannot show]\label{thm:adequacy}
+Let $U$ be unobserved, $Y=\theta D+g(X_N,U)+\varepsilon$ and $D=m(X_N,U)+\nu$, with $\E[\varepsilon\mid D,X_N,U]=0$ and $\E[\nu\mid X_N,U]=0$. Write $\tilde g=g-\E[g\mid X_N]$ and $\tilde m=m-\E[m\mid X_N]$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\tau_N-\theta=\E[\tilde g\,\tilde m]/\E[\tilde D_N^2]$, and all rows of the ledger can be zero while this gap is not.
+\item Let $V=h(X_N,U)+\eta$ with $\E[\eta\mid D,X_N,U]=0$ be an outcome that the treatment does not cause. Its adjusted effect is $\E[\tilde h\,\tilde m]/\E[\tilde D_N^2]$. If it is not zero, the controls are inadequate. If it is zero, this speaks for them only against those $U$ that move $V$ as well.
+\item Let $M=aD+bY+\zeta$ be a consequence of both, with $\zeta$ independent of variance $s^2$ and $\varepsilon$ independent of variance one. In the linear Gaussian case, adding $M$ to an adequate set turns $\theta$ into $\theta-b(a+b\theta)/(b^2+s^2)$, which can have any sign.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $\tilde Y_N=\theta\tilde D_N+\tilde g+\varepsilon$ and $\tilde D_N=\tilde m+\nu$ with $\E[\tilde g\nu]=0$ and $\E[\varepsilon\tilde D_N]=0$. For the second part take $U$ independent of $X_N$, $g=m=U$, and controls that are pure noise. (b) Apply (a) with $\theta=0$ and $h$ in place of $g$. (c) Given the controls, $M-(a+b\theta)D=b\varepsilon+\zeta$, and the regression of $\varepsilon$ on it has the slope $b/(b^2+s^2)$.
+\end{proof}
+Part (c) is what the graph protects from. In the first version of my application a question that was only put to women who had reported violence served as a control. In the graph the husband's control, a woman's say in decisions and her view of beating stand in the same part of life as the violence, and none of them may be held fixed.
+
+\section{Evidence}\label{sec:evidence}
+\textbf{Known graphs.} In each of 1,200 invented worlds eight features are joined by a random graph with 2.5 lines for each feature on average, in straight or in curved form. The PC algorithm (Spirtes, Glymour and Scheines 2000) uses its usual test for straight lines, which puts it at a disadvantage in the curved worlds.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.6pt}\begin{tabular}{@{}llrrrrrrrrr@{}}\toprule
+&&\multicolumn{3}{c}{false line in 100 graphs}&\multicolumn{3}{c}{true lines found, \%}&\multicolumn{3}{c}{marks that differ}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+world&people&Shapley&PC 5\%&PC 1\%&Shapley&PC 5\%&PC 1\%&Shapley&PC 5\%&PC 1\%\\\midrule
+straight&500&0.0&20.5&6.5&83.4&90.5&88.5&4.8&4.7&4.9\\
+straight&2,000&0.0&23.0&9.5&90.5&93.6&92.5&3.6&3.8&3.9\\
+straight&8,000&0.5&20.5&9.0&93.5&95.5&94.8&2.9&2.9&2.9\\
+curved&500&1.0&47.0&22.0&89.3&73.4&71.4&4.4&6.4&6.2\\
+curved&2,000&0.5&69.0&43.0&98.5&74.4&73.1&2.6&6.0&5.5\\
+curved&8,000&3.5&74.5&58.0&99.8&78.2&76.6&1.8&5.8&5.3\\
+\bottomrule\end{tabular}\end{center}
+At most 5 of 100 graphs may contain a false line, and this promise is kept in every setting. In straight worlds the method finds two to seven of 100 true lines fewer than PC at 5\%, which is the price of the maximum over all coalitions. In curved worlds it finds 16 to 24 of 100 more, because the gain of a block sees relations that bend while the correlation of PC does not. The method is at least as close to the true graph in all settings but the smallest straight one. If every relevant Shapley value were taken for a line, there would be a false line in 86 to 100 of 100 graphs, as Theorem~\ref{thm:read} predicts.
+
+\textbf{Proteins.} In 7,466 cells of the immune system eleven proteins were measured, and biologists know twenty connections between them (Sachs et al.\ 2005). The method draws ten lines. Nine are known, one is not, and eleven known ones are missed. The PC algorithm draws nine, of which eight are known, so that there is hardly any difference here.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{causal_graph.png}\caption{The causal graph of 54,820 women who live with their husband. Blue arrows lead to the violence and red ones come from it. Dashed lines have no direction. The numbers are direct effects in percentage points, with the other causes held fixed.}\label{fig:women}\end{figure}
+
+\textbf{The women.} Figure~\ref{fig:women} shows 18 features from the National Family Health Survey of India (NFHS-5), with the state, town or village, religion, caste, season and a present pregnancy as the background. Of 153 pairs 121 have a relevant Shapley value, and 65 stay related in all 65,536 coalitions. In random halves of the villages 42 of these lines come back at least 36 times in 40, and 10 in fewer than half of them. Four features of the time before the violence lead to it, namely the violence in her childhood home with a share of $5.5\%$ $(\pm0.5)$ of its variance, his drinking with $4.7\%$ $(\pm0.4)$, her age with $0.9\%$ and her age at marriage with $0.6\%$. The last line is the weakest of them and returns in 8 of 40 halves. Her schooling and the wealth of the household have relevant Shapley values as well, yet both lines fall. In its weakest coalition schooling adds $0.005\%$, which cannot be told from chance, and wealth adds $0.02\%$, which does not pass Holm's correction. From the violence one arrow leads into her health and ends at infections, with $z=9.2$ in the weakest coalition.
+
+\textbf{An examination of the colliders.} If the order of a life is not given, colliders and the rules of Meek put 23 of 49 arrows between two parts of life in the right direction. This is what a coin would do. The order is therefore an assumption that this survey cannot replace. For the same reason the violence keeps lines without an arrow to his controlling behaviour, to her view that beating is justified and to her say in decisions. In all 40 halves the colliders would have pointed from the first two of these to the violence. A direction can be stable and wrong, and I draw none.
+
+\textbf{The graph and the ledger agree.} With the background alone, women who had been hurt have 7.7 points more infections. With the four causes that the graph names it is $6.2$ $(\pm0.8)$ points, with all eight earlier features $6.3$ $(\pm0.8)$, and the ledger over eight groups of circumstances, estimated on 60,705 women with cross-fitting and survey weights, says $6.0$ $(\pm1.2)$. If the husband's control is held fixed as well, $4.5$ are left, which would be a direct effect at best and no total one.
+
+\section{What changed since my first draft}\label{sec:changed}
+The draft of spring 2026 had the idea of a graph from Shapley values, the shuffled placebo over all coalitions, and the ledger. Four steps have been replaced.
+\begin{enumerate}[nosep]
+\item It claimed that the test of a Shapley value and the placebo test over all coalitions are equivalent for a causal effect, by the identity $z^2_{\alpha/2}/2^{p-1}=z^2_{\alpha^*/2}$. There is no such identity. The equivalence is true for explained variance (Theorem~\ref{thm:equiv}), and for an effect Theorem~\ref{thm:ledger} says what remains.
+\item It set the relevance threshold with a normal law, which is degenerate exactly where it is needed. Theorem~\ref{thm:null} gives the right one.
+\item It read a relevant Shapley value as an edge. Theorem~\ref{thm:read} shows that it means a connection of any kind, and Theorem~\ref{thm:lines} adds the test that an edge needs.
+\item It took the estimates of different coalitions for independent, and it took a ledger without movement for a proof of adequate controls. Theorems~\ref{thm:joint} and~\ref{thm:adequacy} correct both.
+\end{enumerate}
+
+\section{Limits}
+A line can also come from a hidden cause of both features, since Assumption~\ref{ass:graph} excludes what the survey didn't ask. Lattices grow with $2^p$, so about twenty features are the end of the exact method. The gains see what moves the mean of a feature, and a relation that changes only its spread is missed. The test of a coalition is valid only if the blocks are rich enough for the conditional mean of at least one of the two features, and the boosted trees are there to catch what they miss. The design effect in the critical value is an approximation. Between features of the same part of life all directions stay open, and nothing here should be read as a proof that a woman's view of beating brings the violence about, or the other way round.
+
+\section{Related work}
+Shapley values have been used for causal discovery before. Ma and Tourani (2020) relate the gains to conditional independence. Russo and Toni (2025) take $p$ values as the worth of a coalition and use the Shapley value to find colliders in the PC algorithm. Renero, Maestre and Ochoa (2026) select the parents of a feature by the Shapley values of a fitted model. Teneggi et al.\ (2023) test the marginal contributions of a single prediction. For edges, taking the weakest result over all conditioning sets is known from Strobl, Spirtes and Visweswaran (2019) for $p$ values and from Bortolato and Roma (2026) for e-values, who also bound the false lines without faithfulness. For the ledger, Gelbach (2016) decomposes the change of a linear coefficient, Yang and Su (2022) give Shapley values to confounders, and Brockschmidt et al.\ (2026) define a game on the confounding bias. As far as I know, new here are the law and the critical value of a useless feature's Shapley value in closed form, the reading of relevance and adjacency as average and minimum of one exhaustive lattice, arrows that carry a Shapley share with a standard error, and the joint inference for a ledger of Double Machine Learning estimates with its link to a placebo test over all coalitions.
+
+\section*{References}\begin{itemize}[leftmargin=1.2em,label={},itemindent=-1.2em,itemsep=1pt]\small
+\item Bapat, R., Sunder, V. (1985). On majorization and Schur products. \emph{Linear Algebra and its Applications} 72, 107--117.
+\item Berger, R. (1982). Multiparameter hypothesis testing and acceptance sampling. \emph{Technometrics} 24, 295--300.
+\item Bortolato, E., Roma, E. (2026). Copula e-values for conditional independence, with error control on the causal skeleton. arXiv:2612.10837.
+\item Brockschmidt, M., Thies, S., Schr\"oder, M., Frauen, D., Melnychuk, V., Muschalik, M., H\"ullermeier, E., Feuerriegel, S. (2026). ConfoundingSHAP: Quantifying confounding strength in causal inference. arXiv:2605.10533.
+\item Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. \emph{Econometrics Journal} 21, C1--C68.
+\item Gelbach, J. (2016). When do covariates matter? And which ones, and how much? \emph{Journal of Labor Economics} 34, 509--543.
+\item Gnasso, A. (2026). Semiparametric inference for conditional Shapley feature importance. arXiv:2609.10313.
+\item Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6, 65--70.
+\item Liu, H., Tang, Y., Zhang, H. (2009). A new chi-square approximation to the distribution of non-negative definite quadratic forms in non-central normal variables. \emph{Computational Statistics and Data Analysis} 53, 853--856.
+\item Ma, S., Tourani, R. (2020). Predictive and causal implications of using Shapley value for model interpretation. arXiv:2008.05052.
+\item Meek, C. (1995). Causal inference and causal explanation with background knowledge. \emph{UAI}, 403--410.
+\item Pearl, J. (2009). \emph{Causality}, 2nd edition. Cambridge University Press.
+\item Renero, J., Maestre, R., Ochoa, I. (2026). ReX: Causal discovery based on machine learning and explainability techniques. \emph{Pattern Recognition}. arXiv:2501.12706.
+\item Robinson, P. (1988). Root-N-consistent semiparametric regression. \emph{Econometrica} 56, 931--954.
+\item Russo, F., Toni, F. (2025). Shapley-PC: Constraint-based causal structure learning with a Shapley inspired framework. \emph{CLeaR}, PMLR 275, 292--339.
+\item Sachs, K., Perez, O., Pe'er, D., Lauffenburger, D., Nolan, G. (2005). Causal protein-signaling networks derived from multiparameter single-cell data. \emph{Science} 308, 523--529.
+\item Shah, R., Peters, J. (2020). The hardness of conditional independence testing and the generalised covariance measure. \emph{Annals of Statistics} 48, 1514--1538.
+\item Shapley, L. (1953). A value for n-person games. \emph{Contributions to the Theory of Games} II, 307--317.
+\item Spirtes, P., Glymour, C., Scheines, R. (2000). \emph{Causation, Prediction, and Search}, 2nd edition. MIT Press.
+\item Strobl, E., Spirtes, P., Visweswaran, S. (2019). Estimating and controlling the false discovery rate of the PC algorithm using edge-specific p-values. \emph{ACM Transactions on Intelligent Systems and Technology} 10. arXiv:1607.03975.
+\item Teneggi, J., Bharti, B., Romano, Y., Sulam, J. (2023). SHAP-XRT: The Shapley value meets conditional independence testing. \emph{Transactions on Machine Learning Research}. arXiv:2207.07038.
+\item Verma, T., Pearl, J. (1990). Equivalence and synthesis of causal models. \emph{UAI}, 255--270.
+\item Williamson, B., Feng, J. (2020). Efficient nonparametric statistical inference on population feature importance using Shapley values. \emph{ICML}, PMLR 119, 10282--10291.
+\item Wilson, E., Hilferty, M. (1931). The distribution of chi-square. \emph{Proceedings of the National Academy of Sciences} 17, 684--688.
+\item Yang, J., Su, W. (2022). Confounder analysis in measuring representation in product funnels. \emph{arXiv preprint} 2206.02962.
+\end{itemize}
+\end{document}

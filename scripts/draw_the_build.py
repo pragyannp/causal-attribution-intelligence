@@ -27,14 +27,14 @@ def how_it_is_built() -> None:
     rules, evals = (len(pd.read_csv(s.REPORTS / f"{name}.csv")) for name in ("cleaning_log", "evals"))
     women = pd.read_csv(s.REPORTS / "prevalence.csv").women[0]
     boxes = [
-        (0, 1, "Known truth", "invented people and\na real experiment", GOLD),
-        (1, 1, "The survey", f"{women:,} women of\nNFHS-5, India", GREY),
-        (2, 1, "SQL (DuckDB)", f"{rules} rules in a log,\ncause before effect", GREY),
-        (3, 1, "The ledger", "Double ML for all 256\ncoalitions, Shapley", BLUE),
-        (3, 0, "The placebos", "shuffled controls,\nher height, her thyroid", GREEN),
-        (2, 0, "The graph", "PC algorithm with\nthe order of a life", GREEN),
-        (1, 0, "Evals and watch", f"{evals} checks, and alarms\nfor a new wave", RED),
-        (0, 0, "Web service", "your own table in,\nits ledger out", BLUE),
+        (0, 1, "The survey", f"{women:,} women of\nNFHS-5, India", GREY),
+        (1, 1, "SQL (DuckDB)", f"{rules} rules in a log,\ncause before effect", GREY),
+        (2, 1, "The Shapley test", "262,144 coalitions,\ncritical value in closed form", BLUE),
+        (3, 1, "The causal graph", "lines that survive every\ncoalition, then arrows", BLUE),
+        (3, 0, "The ledger", "Double ML for 256\ncoalitions, Shapley", BLUE),
+        (2, 0, "Known truth", "1,200 graphs, proteins,\na real experiment", GOLD),
+        (1, 0, "Evals", f"{evals} checks, and alarms\nfor a new wave", RED),
+        (0, 0, "Web service", "your own table in,\nits graph out", GREEN),
     ]
     fig, ax = plt.subplots(figsize=(10.4, 3.75))
     ax.set(xlim=(-0.05, 3 * step + wide + 0.05), ylim=(-0.08, 3.03))

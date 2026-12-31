@@ -1,0 +1,5 @@
+kind,n,runs,called_relevant,wald_calls,seen_95,threshold
+in a random order,300,2000,0.0555,0.0,2.588,2.4721
+of another family,300,2000,0.042,0.0005,2.3598,2.4721
+in a random order,3000,2000,0.0485,0.0,2.4573,2.4811
+of another family,3000,2000,0.0415,0.0005,2.2709,2.4811

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from . import benchmarks, decide, features, graph, monitor, sensitivity, simulate, survey
+from . import benchmarks, decide, features, monitor, sensitivity, simulate, survey
 from . import second_opinion as so
 from . import settings as s
 from .ledger import build, noise_floor
@@ -299,11 +299,6 @@ def _trees(o: str) -> pd.DataFrame:
 def run_trees() -> None:
     """The whole ledger once more with boosted trees. It takes about an hour, so it isn't part of 'all'."""
     save(pd.concat(_all(_trees, ["sti", "care"], 2)), "ledger_with_trees")
-
-
-def run_graph() -> None:
-    t = graph.table(survey.dated(survey.women(), "sti"))
-    save(graph.steady(t), "graph")
 
 
 def _for_whom(job: tuple) -> dict:

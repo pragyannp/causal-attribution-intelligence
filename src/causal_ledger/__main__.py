@@ -5,16 +5,22 @@ from __future__ import annotations
 import sys
 import time
 
-from . import jobs, plots, survey
+from . import graph_jobs, jobs, plots, survey
 
 STEPS = {
-    "simulations": jobs.run_simulations,  # invented people, needs no data
+    "critical_value": graph_jobs.run_critical_value,  # the Shapley test on features that are strangers, needs no data
+    "known_graphs": graph_jobs.run_known_graphs,  # 1,200 invented graphs, needs no data
+    "proteins": graph_jobs.run_proteins,  # real cells with a known graph, public data
+    "simulations": jobs.run_simulations,  # the ledger on invented people, needs no data
     "benchmarks": jobs.run_benchmarks,  # job training and savings, public data
     "survey": survey.build,  # reads and cleans NFHS-5
     "explore": jobs.run_explore,
-    "graph": jobs.run_graph,
+    "graph_halves": graph_jobs.run_graph_halves,
+    "graph_variants": graph_jobs.run_graph_variants,
+    "graph": graph_jobs.run_graph,  # the centre, the causal graph of the women's lives
+    "graph_controls": graph_jobs.run_graph_controls,  # what the graph tells the ledger to hold fixed
     "tries": jobs.run_tries,
-    "ledger": jobs.run_ledger,  # the centre, for all outcomes and placebos
+    "ledger": jobs.run_ledger,  # the causal ledger, for all outcomes and placebos
     "placebo": jobs.run_placebo,
     "first_version": jobs.run_first_version,
     "for_whom": jobs.run_for_whom,
